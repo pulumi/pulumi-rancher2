@@ -22,6 +22,7 @@ namespace Pulumi.Rancher2.Inputs
         /// Disk bus
         /// </summary>
         [Input("diskBus")]
+        [Obsolete(@"Use DiskInfo instead")]
         public Input<string>? DiskBus { get; set; }
 
         /// <summary>
@@ -34,12 +35,14 @@ namespace Pulumi.Rancher2.Inputs
         /// Disk size (in GiB)
         /// </summary>
         [Input("diskSize")]
+        [Obsolete(@"Use DiskInfo instead")]
         public Input<string>? DiskSize { get; set; }
 
         /// <summary>
         /// Image name
         /// </summary>
         [Input("imageName")]
+        [Obsolete(@"Use DiskInfo instead")]
         public Input<string>? ImageName { get; set; }
 
         /// <summary>
@@ -64,12 +67,14 @@ namespace Pulumi.Rancher2.Inputs
         /// Network model
         /// </summary>
         [Input("networkModel")]
+        [Obsolete(@"Use NetworkInfo instead")]
         public Input<string>? NetworkModel { get; set; }
 
         /// <summary>
         /// Network name
         /// </summary>
         [Input("networkName")]
+        [Obsolete(@"Use NetworkInfo instead")]
         public Input<string>? NetworkName { get; set; }
 
         /// <summary>

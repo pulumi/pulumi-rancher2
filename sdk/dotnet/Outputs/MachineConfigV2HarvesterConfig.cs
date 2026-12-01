@@ -20,6 +20,7 @@ namespace Pulumi.Rancher2.Outputs
         /// <summary>
         /// Disk bus
         /// </summary>
+        [Obsolete(@"Use DiskInfo instead")]
         public readonly string? DiskBus;
         /// <summary>
         /// A JSON string specifying info for the disks e.g. `{"disks":[{"imageName":"harvester-public/image-57hzg","bootOrder":1,"size":40},{"storageClassName":"node-driver-test","bootOrder":2,"size":1}]}`
@@ -28,10 +29,12 @@ namespace Pulumi.Rancher2.Outputs
         /// <summary>
         /// Disk size (in GiB)
         /// </summary>
+        [Obsolete(@"Use DiskInfo instead")]
         public readonly string? DiskSize;
         /// <summary>
         /// Image name
         /// </summary>
+        [Obsolete(@"Use DiskInfo instead")]
         public readonly string? ImageName;
         /// <summary>
         /// Memory size (in GiB)
@@ -48,10 +51,12 @@ namespace Pulumi.Rancher2.Outputs
         /// <summary>
         /// Network model
         /// </summary>
+        [Obsolete(@"Use NetworkInfo instead")]
         public readonly string? NetworkModel;
         /// <summary>
         /// Network name
         /// </summary>
+        [Obsolete(@"Use NetworkInfo instead")]
         public readonly string? NetworkName;
         /// <summary>
         /// Reserved memory size (in MiB)
@@ -113,15 +118,25 @@ namespace Pulumi.Rancher2.Outputs
             string vmNamespace)
         {
             CpuCount = cpuCount;
+#pragma warning disable CS0618
             DiskBus = diskBus;
+#pragma warning restore CS0618
             DiskInfo = diskInfo;
+#pragma warning disable CS0618
             DiskSize = diskSize;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             ImageName = imageName;
+#pragma warning restore CS0618
             MemorySize = memorySize;
             NetworkData = networkData;
             NetworkInfo = networkInfo;
+#pragma warning disable CS0618
             NetworkModel = networkModel;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             NetworkName = networkName;
+#pragma warning restore CS0618
             ReservedMemorySize = reservedMemorySize;
             SshPassword = sshPassword;
             SshUser = sshUser;

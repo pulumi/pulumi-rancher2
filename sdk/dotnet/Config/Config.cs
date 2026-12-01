@@ -86,6 +86,7 @@ namespace Pulumi.Rancher2
         /// <summary>
         /// Rancher connection retries
         /// </summary>
+        [Obsolete(@"Use timeout instead")]
         public static int? Retries
         {
             get => _retries.Get();

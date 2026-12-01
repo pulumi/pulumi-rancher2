@@ -25,30 +25,15 @@ The provider can be configured in 2 modes:
 - Bootstrap: this mode is intended to bootstrap a rancher2 system. It is enabled if `bootstrap = true`. In this mode, `tokenKey` or `accessKey` and `secretKey` can not be provided. More info at rancher2.Bootstrap resource
 ## Example Usage
 
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime:
-config:
-    rancher2:accessKey:
-        value: 'TODO: var.rancher2_access_key'
-    rancher2:apiUrl:
-        value: https://rancher.my-domain.com
-    rancher2:secretKey:
-        value: 'TODO: var.rancher2_secret_key'
-
+```bash
+pulumi config set rancher2:apiUrl https://rancher.my-domain.com
+pulumi config set --secret rancher2:accessKey <rancher2_access_key>
+pulumi config set --secret rancher2:secretKey <rancher2_secret_key>
 ```
 
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime:
-config:
-    rancher2:apiUrl:
-        value: https://rancher.my-domain.com
-    rancher2:bootstrap:
-        value: true
-
+```bash
+pulumi config set rancher2:apiUrl https://rancher.my-domain.com
+pulumi config set rancher2:bootstrap true
 ```
 
 {{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}

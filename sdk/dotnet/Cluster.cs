@@ -460,6 +460,7 @@ namespace Pulumi.Rancher2
         /// Deploy istio on `System` project and `istio-system` namespace, using Rancher2App resource instead. See above example.
         /// </summary>
         [Output("enableClusterIstio")]
+        [Obsolete(@"Deploy istio using Rancher2App resource instead")]
         public Output<bool> EnableClusterIstio { get; private set; } = null!;
 
         /// <summary>
@@ -895,6 +896,7 @@ namespace Pulumi.Rancher2
         /// Deploy istio on `System` project and `istio-system` namespace, using Rancher2App resource instead. See above example.
         /// </summary>
         [Input("enableClusterIstio")]
+        [Obsolete(@"Deploy istio using Rancher2App resource instead")]
         public Input<bool>? EnableClusterIstio { get; set; }
 
         /// <summary>

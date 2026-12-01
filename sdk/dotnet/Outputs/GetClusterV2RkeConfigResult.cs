@@ -40,6 +40,7 @@ namespace Pulumi.Rancher2.Outputs
         /// <summary>
         /// Cluster V2 local auth endpoint
         /// </summary>
+        [Obsolete(@"Use rancher2_cluster_v2.local_auth_endpoint instead")]
         public readonly Outputs.GetClusterV2RkeConfigLocalAuthEndpointResult? LocalAuthEndpoint;
         /// <summary>
         /// Cluster V2 machine global config
@@ -118,7 +119,9 @@ namespace Pulumi.Rancher2.Outputs
             Etcd = etcd;
             EtcdSnapshotCreate = etcdSnapshotCreate;
             EtcdSnapshotRestore = etcdSnapshotRestore;
+#pragma warning disable CS0618
             LocalAuthEndpoint = localAuthEndpoint;
+#pragma warning restore CS0618
             MachineGlobalConfig = machineGlobalConfig;
             MachinePoolDefaults = machinePoolDefaults;
             MachinePools = machinePools;
