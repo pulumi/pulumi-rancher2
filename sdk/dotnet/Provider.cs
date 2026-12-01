@@ -138,6 +138,7 @@ namespace Pulumi.Rancher2
         /// Rancher connection retries
         /// </summary>
         [Input("retries", json: true)]
+        [Obsolete(@"Use timeout instead")]
         public Input<int>? Retries { get; set; }
 
         [Input("secretKey")]

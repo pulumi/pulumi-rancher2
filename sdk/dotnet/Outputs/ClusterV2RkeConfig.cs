@@ -40,6 +40,7 @@ namespace Pulumi.Rancher2.Outputs
         /// <summary>
         /// Local auth endpoint configures the Authorized Cluster Endpoint (ACE) which can be used to directly access the Kubernetes API server, without requiring communication through Rancher. For more information, please refer to [Rancher Documentation](https://ranchermanager.docs.rancher.com/how-to-guides/new-user-guides/kubernetes-clusters-in-rancher-setup/register-existing-clusters#authorized-cluster-endpoint-support-for-rke2-and-k3s-clusters).
         /// </summary>
+        [Obsolete(@"Use rancher2_cluster_v2.local_auth_endpoint instead")]
         public readonly Outputs.ClusterV2RkeConfigLocalAuthEndpoint? LocalAuthEndpoint;
         /// <summary>
         /// Cluster V2 machine global config
@@ -118,7 +119,9 @@ namespace Pulumi.Rancher2.Outputs
             Etcd = etcd;
             EtcdSnapshotCreate = etcdSnapshotCreate;
             EtcdSnapshotRestore = etcdSnapshotRestore;
+#pragma warning disable CS0618
             LocalAuthEndpoint = localAuthEndpoint;
+#pragma warning restore CS0618
             MachineGlobalConfig = machineGlobalConfig;
             MachinePoolDefaults = machinePoolDefaults;
             MachinePools = machinePools;
