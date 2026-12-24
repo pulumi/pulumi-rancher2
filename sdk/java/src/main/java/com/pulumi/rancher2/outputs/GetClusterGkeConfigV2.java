@@ -126,6 +126,11 @@ public final class GetClusterGkeConfigV2 {
      */
     private String region;
     /**
+     * @return The GKE release channel to enroll the cluster in. One of Rapid, Regular, Stable or Extended.
+     * 
+     */
+    private String releaseChannel;
+    /**
      * @return The GKE cluster subnetwork
      * 
      */
@@ -285,6 +290,13 @@ public final class GetClusterGkeConfigV2 {
         return this.region;
     }
     /**
+     * @return The GKE release channel to enroll the cluster in. One of Rapid, Regular, Stable or Extended.
+     * 
+     */
+    public String releaseChannel() {
+        return this.releaseChannel;
+    }
+    /**
      * @return The GKE cluster subnetwork
      * 
      */
@@ -329,6 +341,7 @@ public final class GetClusterGkeConfigV2 {
         private GetClusterGkeConfigV2PrivateClusterConfig privateClusterConfig;
         private String projectId;
         private String region;
+        private String releaseChannel;
         private String subnetwork;
         private String zone;
         public Builder() {}
@@ -355,6 +368,7 @@ public final class GetClusterGkeConfigV2 {
     	      this.privateClusterConfig = defaults.privateClusterConfig;
     	      this.projectId = defaults.projectId;
     	      this.region = defaults.region;
+    	      this.releaseChannel = defaults.releaseChannel;
     	      this.subnetwork = defaults.subnetwork;
     	      this.zone = defaults.zone;
         }
@@ -532,6 +546,14 @@ public final class GetClusterGkeConfigV2 {
             return this;
         }
         @CustomType.Setter
+        public Builder releaseChannel(String releaseChannel) {
+            if (releaseChannel == null) {
+              throw new MissingRequiredPropertyException("GetClusterGkeConfigV2", "releaseChannel");
+            }
+            this.releaseChannel = releaseChannel;
+            return this;
+        }
+        @CustomType.Setter
         public Builder subnetwork(String subnetwork) {
             if (subnetwork == null) {
               throw new MissingRequiredPropertyException("GetClusterGkeConfigV2", "subnetwork");
@@ -570,6 +592,7 @@ public final class GetClusterGkeConfigV2 {
             _resultValue.privateClusterConfig = privateClusterConfig;
             _resultValue.projectId = projectId;
             _resultValue.region = region;
+            _resultValue.releaseChannel = releaseChannel;
             _resultValue.subnetwork = subnetwork;
             _resultValue.zone = zone;
             return _resultValue;

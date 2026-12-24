@@ -340,6 +340,21 @@ public final class ClusterGkeConfigV2Args extends com.pulumi.resources.ResourceA
     }
 
     /**
+     * The GKE release channel to enroll the cluster in. One of Rapid, Regular, Stable or Extended.
+     * 
+     */
+    @Import(name="releaseChannel")
+    private @Nullable Output<String> releaseChannel;
+
+    /**
+     * @return The GKE release channel to enroll the cluster in. One of Rapid, Regular, Stable or Extended.
+     * 
+     */
+    public Optional<Output<String>> releaseChannel() {
+        return Optional.ofNullable(this.releaseChannel);
+    }
+
+    /**
      * The GKE cluster subnetwork
      * 
      */
@@ -393,6 +408,7 @@ public final class ClusterGkeConfigV2Args extends com.pulumi.resources.ResourceA
         this.privateClusterConfig = $.privateClusterConfig;
         this.projectId = $.projectId;
         this.region = $.region;
+        this.releaseChannel = $.releaseChannel;
         this.subnetwork = $.subnetwork;
         this.zone = $.zone;
     }
@@ -874,6 +890,27 @@ public final class ClusterGkeConfigV2Args extends com.pulumi.resources.ResourceA
          */
         public Builder region(String region) {
             return region(Output.of(region));
+        }
+
+        /**
+         * @param releaseChannel The GKE release channel to enroll the cluster in. One of Rapid, Regular, Stable or Extended.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder releaseChannel(@Nullable Output<String> releaseChannel) {
+            $.releaseChannel = releaseChannel;
+            return this;
+        }
+
+        /**
+         * @param releaseChannel The GKE release channel to enroll the cluster in. One of Rapid, Regular, Stable or Extended.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder releaseChannel(String releaseChannel) {
+            return releaseChannel(Output.of(releaseChannel));
         }
 
         /**

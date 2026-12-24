@@ -867,6 +867,10 @@ export interface ClusterGkeConfigV2 {
      */
     region: string;
     /**
+     * The GKE release channel to enroll the cluster in. One of Rapid, Regular, Stable or Extended.
+     */
+    releaseChannel: string;
+    /**
      * The GKE cluster subnetwork
      */
     subnetwork: string;
@@ -1083,6 +1087,10 @@ export interface ClusterGkeConfigV2PrivateClusterConfig {
 }
 
 export interface ClusterImportedConfig {
+    /**
+     * Private registry image pull secrets
+     */
+    privateRegistryPullSecrets: string[];
     /**
      * Private registry URL
      */
@@ -1638,6 +1646,10 @@ export interface ClusterV2LocalAuthEndpoint {
      * FQDN for the authorized cluster endpoint. If one is entered, it should point to the downstream cluster.
      */
     fqdn?: string;
+    /**
+     * Use the cluster's internally generated CA certificate for the authorized cluster endpoint instead of manually specifying `caCerts`. This option should only be used when the cluster is reachable through an endpoint, such as a load balancer, and the endpoint FQDN is included in the API server certificate's SANs (configured through `tls-san` in `machineGlobalConfig`). Requires `fqdn` to be configured and is mutually exclusive with `caCerts`. During refresh, the provider compares the internally generated CA with the CA configured on the authorized cluster endpoint without making any changes to Rancher. If the internal CA is non-empty and differs from the endpoint CA, Terraform will detect the difference and show an in-place synchronization update in the next plan. A subsequent `pulumi up` fetches the current internal CA and applies it to the endpoint. This behavior supports scenarios where the CA becomes available only after cluster creation, as well as cases where the cluster's root CA is replaced later. If the fetched CA is empty, the provider preserves any existing endpoint CA and does not schedule a synchronization update. An empty CA does not cause an error. Real API and network errors still cause the operation to fail.
+     */
+    useInternalCaCerts?: boolean;
 }
 
 export interface ClusterV2RkeConfig {
@@ -2754,6 +2766,10 @@ export interface GetClusterGkeConfigV2 {
      */
     region: string;
     /**
+     * The GKE release channel to enroll the cluster in. One of Rapid, Regular, Stable or Extended.
+     */
+    releaseChannel: string;
+    /**
      * The GKE cluster subnetwork
      */
     subnetwork: string;
@@ -2961,6 +2977,10 @@ export interface GetClusterGkeConfigV2PrivateClusterConfig {
 }
 
 export interface GetClusterImportedConfig {
+    /**
+     * Private registry image pull secrets
+     */
+    privateRegistryPullSecrets: string[];
     /**
      * Private registry URL
      */

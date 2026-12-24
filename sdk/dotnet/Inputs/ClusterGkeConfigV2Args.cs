@@ -167,6 +167,12 @@ namespace Pulumi.Rancher2.Inputs
         public Input<string>? Region { get; set; }
 
         /// <summary>
+        /// The GKE release channel to enroll the cluster in. One of Rapid, Regular, Stable or Extended.
+        /// </summary>
+        [Input("releaseChannel")]
+        public Input<string>? ReleaseChannel { get; set; }
+
+        /// <summary>
         /// The GKE cluster subnetwork
         /// </summary>
         [Input("subnetwork")]

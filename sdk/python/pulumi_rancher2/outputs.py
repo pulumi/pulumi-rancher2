@@ -3064,6 +3064,8 @@ class ClusterGkeConfigV2(dict):
             suggest = "node_pools"
         elif key == "privateClusterConfig":
             suggest = "private_cluster_config"
+        elif key == "releaseChannel":
+            suggest = "release_channel"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in ClusterGkeConfigV2. Access the value via the '{suggest}' property getter instead.")
@@ -3098,6 +3100,7 @@ class ClusterGkeConfigV2(dict):
                  node_pools: Optional[Sequence['outputs.ClusterGkeConfigV2NodePool']] = None,
                  private_cluster_config: Optional['outputs.ClusterGkeConfigV2PrivateClusterConfig'] = None,
                  region: Optional[_builtins.str] = None,
+                 release_channel: Optional[_builtins.str] = None,
                  subnetwork: Optional[_builtins.str] = None,
                  zone: Optional[_builtins.str] = None):
         """
@@ -3122,6 +3125,7 @@ class ClusterGkeConfigV2(dict):
         :param Sequence['ClusterGkeConfigV2NodePoolArgs'] node_pools: The GKE cluster node pools
         :param 'ClusterGkeConfigV2PrivateClusterConfigArgs' private_cluster_config: The GKE private cluster config
         :param _builtins.str region: The GKE cluster region. Required if `zone` is empty
+        :param _builtins.str release_channel: The GKE release channel to enroll the cluster in. One of Rapid, Regular, Stable or Extended.
         :param _builtins.str subnetwork: The GKE cluster subnetwork
         :param _builtins.str zone: The GKE cluster zone. Required if `region` is empty
         """
@@ -3164,6 +3168,8 @@ class ClusterGkeConfigV2(dict):
             pulumi.set(__self__, "private_cluster_config", private_cluster_config)
         if region is not None:
             pulumi.set(__self__, "region", region)
+        if release_channel is not None:
+            pulumi.set(__self__, "release_channel", release_channel)
         if subnetwork is not None:
             pulumi.set(__self__, "subnetwork", subnetwork)
         if zone is not None:
@@ -3336,6 +3342,14 @@ class ClusterGkeConfigV2(dict):
         The GKE cluster region. Required if `zone` is empty
         """
         return pulumi.get(self, "region")
+
+    @_builtins.property
+    @pulumi.getter(name="releaseChannel")
+    def release_channel(self) -> Optional[_builtins.str]:
+        """
+        The GKE release channel to enroll the cluster in. One of Rapid, Regular, Stable or Extended.
+        """
+        return pulumi.get(self, "release_channel")
 
     @_builtins.property
     @pulumi.getter
@@ -4143,7 +4157,9 @@ class ClusterImportedConfig(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "privateRegistryUrl":
+        if key == "privateRegistryPullSecrets":
+            suggest = "private_registry_pull_secrets"
+        elif key == "privateRegistryUrl":
             suggest = "private_registry_url"
 
         if suggest:
@@ -4158,12 +4174,24 @@ class ClusterImportedConfig(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
+                 private_registry_pull_secrets: Optional[Sequence[_builtins.str]] = None,
                  private_registry_url: Optional[_builtins.str] = None):
         """
+        :param Sequence[_builtins.str] private_registry_pull_secrets: Private registry image pull secrets
         :param _builtins.str private_registry_url: Private registry URL
         """
+        if private_registry_pull_secrets is not None:
+            pulumi.set(__self__, "private_registry_pull_secrets", private_registry_pull_secrets)
         if private_registry_url is not None:
             pulumi.set(__self__, "private_registry_url", private_registry_url)
+
+    @_builtins.property
+    @pulumi.getter(name="privateRegistryPullSecrets")
+    def private_registry_pull_secrets(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Private registry image pull secrets
+        """
+        return pulumi.get(self, "private_registry_pull_secrets")
 
     @_builtins.property
     @pulumi.getter(name="privateRegistryUrl")
@@ -6166,6 +6194,8 @@ class ClusterV2LocalAuthEndpoint(dict):
         suggest = None
         if key == "caCerts":
             suggest = "ca_certs"
+        elif key == "useInternalCaCerts":
+            suggest = "use_internal_ca_certs"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in ClusterV2LocalAuthEndpoint. Access the value via the '{suggest}' property getter instead.")
@@ -6181,11 +6211,13 @@ class ClusterV2LocalAuthEndpoint(dict):
     def __init__(__self__, *,
                  ca_certs: Optional[_builtins.str] = None,
                  enabled: Optional[_builtins.bool] = None,
-                 fqdn: Optional[_builtins.str] = None):
+                 fqdn: Optional[_builtins.str] = None,
+                 use_internal_ca_certs: Optional[_builtins.bool] = None):
         """
         :param _builtins.str ca_certs: CA certs for the authorized cluster endpoint. It is only needed if there is a load balancer in front of the downstream cluster that is using an untrusted certificate. If you have a valid certificate, then nothing needs to be added to the CA Certificates field.
         :param _builtins.bool enabled: If `enabled` is set to true, nodes will be drained before upgrade.
         :param _builtins.str fqdn: FQDN for the authorized cluster endpoint. If one is entered, it should point to the downstream cluster.
+        :param _builtins.bool use_internal_ca_certs: Use the cluster's internally generated CA certificate for the authorized cluster endpoint instead of manually specifying `ca_certs`. This option should only be used when the cluster is reachable through an endpoint, such as a load balancer, and the endpoint FQDN is included in the API server certificate's SANs (configured through `tls-san` in `machine_global_config`). Requires `fqdn` to be configured and is mutually exclusive with `ca_certs`. During refresh, the provider compares the internally generated CA with the CA configured on the authorized cluster endpoint without making any changes to Rancher. If the internal CA is non-empty and differs from the endpoint CA, Terraform will detect the difference and show an in-place synchronization update in the next plan. A subsequent `pulumi up` fetches the current internal CA and applies it to the endpoint. This behavior supports scenarios where the CA becomes available only after cluster creation, as well as cases where the cluster's root CA is replaced later. If the fetched CA is empty, the provider preserves any existing endpoint CA and does not schedule a synchronization update. An empty CA does not cause an error. Real API and network errors still cause the operation to fail.
         """
         if ca_certs is not None:
             pulumi.set(__self__, "ca_certs", ca_certs)
@@ -6193,6 +6225,8 @@ class ClusterV2LocalAuthEndpoint(dict):
             pulumi.set(__self__, "enabled", enabled)
         if fqdn is not None:
             pulumi.set(__self__, "fqdn", fqdn)
+        if use_internal_ca_certs is not None:
+            pulumi.set(__self__, "use_internal_ca_certs", use_internal_ca_certs)
 
     @_builtins.property
     @pulumi.getter(name="caCerts")
@@ -6217,6 +6251,14 @@ class ClusterV2LocalAuthEndpoint(dict):
         FQDN for the authorized cluster endpoint. If one is entered, it should point to the downstream cluster.
         """
         return pulumi.get(self, "fqdn")
+
+    @_builtins.property
+    @pulumi.getter(name="useInternalCaCerts")
+    def use_internal_ca_certs(self) -> Optional[_builtins.bool]:
+        """
+        Use the cluster's internally generated CA certificate for the authorized cluster endpoint instead of manually specifying `ca_certs`. This option should only be used when the cluster is reachable through an endpoint, such as a load balancer, and the endpoint FQDN is included in the API server certificate's SANs (configured through `tls-san` in `machine_global_config`). Requires `fqdn` to be configured and is mutually exclusive with `ca_certs`. During refresh, the provider compares the internally generated CA with the CA configured on the authorized cluster endpoint without making any changes to Rancher. If the internal CA is non-empty and differs from the endpoint CA, Terraform will detect the difference and show an in-place synchronization update in the next plan. A subsequent `pulumi up` fetches the current internal CA and applies it to the endpoint. This behavior supports scenarios where the CA becomes available only after cluster creation, as well as cases where the cluster's root CA is replaced later. If the fetched CA is empty, the provider preserves any existing endpoint CA and does not schedule a synchronization update. An empty CA does not cause an error. Real API and network errors still cause the operation to fail.
+        """
+        return pulumi.get(self, "use_internal_ca_certs")
 
 
 @pulumi.output_type
@@ -14493,6 +14535,7 @@ class GetClusterGkeConfigV2Result(dict):
                  private_cluster_config: 'outputs.GetClusterGkeConfigV2PrivateClusterConfigResult',
                  project_id: _builtins.str,
                  region: _builtins.str,
+                 release_channel: _builtins.str,
                  subnetwork: _builtins.str,
                  zone: _builtins.str,
                  imported: Optional[_builtins.bool] = None):
@@ -14517,6 +14560,7 @@ class GetClusterGkeConfigV2Result(dict):
         :param 'GetClusterGkeConfigV2PrivateClusterConfigArgs' private_cluster_config: The GKE private cluster config
         :param _builtins.str project_id: The GKE project id
         :param _builtins.str region: The GKE cluster region. Required if `zone` is empty
+        :param _builtins.str release_channel: The GKE release channel to enroll the cluster in. One of Rapid, Regular, Stable or Extended.
         :param _builtins.str subnetwork: The GKE cluster subnetwork
         :param _builtins.str zone: The GKE cluster zone. Required if `region` is empty
         :param _builtins.bool imported: Is GKE cluster imported?
@@ -14541,6 +14585,7 @@ class GetClusterGkeConfigV2Result(dict):
         pulumi.set(__self__, "private_cluster_config", private_cluster_config)
         pulumi.set(__self__, "project_id", project_id)
         pulumi.set(__self__, "region", region)
+        pulumi.set(__self__, "release_channel", release_channel)
         pulumi.set(__self__, "subnetwork", subnetwork)
         pulumi.set(__self__, "zone", zone)
         if imported is not None:
@@ -14705,6 +14750,14 @@ class GetClusterGkeConfigV2Result(dict):
         The GKE cluster region. Required if `zone` is empty
         """
         return pulumi.get(self, "region")
+
+    @_builtins.property
+    @pulumi.getter(name="releaseChannel")
+    def release_channel(self) -> _builtins.str:
+        """
+        The GKE release channel to enroll the cluster in. One of Rapid, Regular, Stable or Extended.
+        """
+        return pulumi.get(self, "release_channel")
 
     @_builtins.property
     @pulumi.getter
@@ -15287,11 +15340,22 @@ class GetClusterGkeConfigV2PrivateClusterConfigResult(dict):
 @pulumi.output_type
 class GetClusterImportedConfigResult(dict):
     def __init__(__self__, *,
+                 private_registry_pull_secrets: Sequence[_builtins.str],
                  private_registry_url: _builtins.str):
         """
+        :param Sequence[_builtins.str] private_registry_pull_secrets: Private registry image pull secrets
         :param _builtins.str private_registry_url: Private registry URL
         """
+        pulumi.set(__self__, "private_registry_pull_secrets", private_registry_pull_secrets)
         pulumi.set(__self__, "private_registry_url", private_registry_url)
+
+    @_builtins.property
+    @pulumi.getter(name="privateRegistryPullSecrets")
+    def private_registry_pull_secrets(self) -> Sequence[_builtins.str]:
+        """
+        Private registry image pull secrets
+        """
+        return pulumi.get(self, "private_registry_pull_secrets")
 
     @_builtins.property
     @pulumi.getter(name="privateRegistryUrl")

@@ -61,9 +61,13 @@ func NewAuthConfigGithubapp(ctx *pulumi.Context,
 	if args.ClientSecret != nil {
 		args.ClientSecret = pulumi.ToSecret(args.ClientSecret).(pulumi.StringInput)
 	}
+	if args.PrivateKey != nil {
+		args.PrivateKey = pulumi.ToSecret(args.PrivateKey).(pulumi.StringInput)
+	}
 	secrets := pulumi.AdditionalSecretOutputs([]string{
 		"clientId",
 		"clientSecret",
+		"privateKey",
 	})
 	opts = append(opts, secrets)
 	opts = internal.PkgResourceDefaultOpts(opts)

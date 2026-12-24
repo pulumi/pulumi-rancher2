@@ -6,10 +6,16 @@ package com.pulumi.rancher2.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 
 @CustomType
 public final class GetClusterImportedConfig {
+    /**
+     * @return Private registry image pull secrets
+     * 
+     */
+    private List<String> privateRegistryPullSecrets;
     /**
      * @return Private registry URL
      * 
@@ -17,6 +23,13 @@ public final class GetClusterImportedConfig {
     private String privateRegistryUrl;
 
     private GetClusterImportedConfig() {}
+    /**
+     * @return Private registry image pull secrets
+     * 
+     */
+    public List<String> privateRegistryPullSecrets() {
+        return this.privateRegistryPullSecrets;
+    }
     /**
      * @return Private registry URL
      * 
@@ -34,13 +47,26 @@ public final class GetClusterImportedConfig {
     }
     @CustomType.Builder
     public static final class Builder {
+        private List<String> privateRegistryPullSecrets;
         private String privateRegistryUrl;
         public Builder() {}
         public Builder(GetClusterImportedConfig defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.privateRegistryPullSecrets = defaults.privateRegistryPullSecrets;
     	      this.privateRegistryUrl = defaults.privateRegistryUrl;
         }
 
+        @CustomType.Setter
+        public Builder privateRegistryPullSecrets(List<String> privateRegistryPullSecrets) {
+            if (privateRegistryPullSecrets == null) {
+              throw new MissingRequiredPropertyException("GetClusterImportedConfig", "privateRegistryPullSecrets");
+            }
+            this.privateRegistryPullSecrets = privateRegistryPullSecrets;
+            return this;
+        }
+        public Builder privateRegistryPullSecrets(String... privateRegistryPullSecrets) {
+            return privateRegistryPullSecrets(List.of(privateRegistryPullSecrets));
+        }
         @CustomType.Setter
         public Builder privateRegistryUrl(String privateRegistryUrl) {
             if (privateRegistryUrl == null) {
@@ -51,6 +77,7 @@ public final class GetClusterImportedConfig {
         }
         public GetClusterImportedConfig build() {
             final var _resultValue = new GetClusterImportedConfig();
+            _resultValue.privateRegistryPullSecrets = privateRegistryPullSecrets;
             _resultValue.privateRegistryUrl = privateRegistryUrl;
             return _resultValue;
         }

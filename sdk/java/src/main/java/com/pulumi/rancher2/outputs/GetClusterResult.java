@@ -103,7 +103,7 @@ public final class GetClusterResult {
      */
     private GetClusterK3sConfig k3sConfig;
     /**
-     * @return (Computed) Kube Config generated for the cluster (string)
+     * @return (Computed/Sensitive) Kube Config generated for the cluster (string)
      * 
      */
     private String kubeConfig;
@@ -245,7 +245,7 @@ public final class GetClusterResult {
         return this.k3sConfig;
     }
     /**
-     * @return (Computed) Kube Config generated for the cluster (string)
+     * @return (Computed/Sensitive) Kube Config generated for the cluster (string)
      * 
      */
     public String kubeConfig() {

@@ -63,7 +63,7 @@ class ClusterArgs:
         :param pulumi.Input[Sequence[pulumi.Input['ClusterFleetAgentDeploymentCustomizationArgs']]] fleet_agent_deployment_customizations: Optional customization for fleet agent. For Rancher v2.7.5 and above (list)
         :param pulumi.Input[_builtins.str] fleet_workspace_name: Fleet workspace name (string)
         :param pulumi.Input['ClusterGkeConfigV2Args'] gke_config_v2: The Google GKE V2 configuration for `gke` Clusters. Conflicts with `aks_config_v2`, `eks_config_v2`, `k3s_config`, `oke_config` and `rke_config`. For Rancher v2.5.8 and above (list maxitems:1)
-        :param pulumi.Input['ClusterImportedConfigArgs'] imported_config: The imported configuration for generic imported Clusters. Conflicts with `aks_config_v2`, `eks_config_v2`, `gke_config_v2`, `rke_config`, `rke2_config` and `k3s_config` (list maxitems:1)
+        :param pulumi.Input['ClusterImportedConfigArgs'] imported_config: The imported configuration for generic imported Clusters. Conflicts with `oke_config`, `rke2_config` and `k3s_config` (list maxitems:1)
         :param pulumi.Input['ClusterK3sConfigArgs'] k3s_config: The K3S configuration for `k3s` imported Clusters. Conflicts with `aks_config_v2`, `eks_config_v2`, `gke_config_v2`, `oke_config` and `rke_config` (list maxitems:1)
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels for the Cluster (map)
         :param pulumi.Input[_builtins.str] name: The name of the Cluster (string)
@@ -314,7 +314,7 @@ class ClusterArgs:
     @pulumi.getter(name="importedConfig")
     def imported_config(self) -> pulumi.Input[Optional['ClusterImportedConfigArgs']]:
         """
-        The imported configuration for generic imported Clusters. Conflicts with `aks_config_v2`, `eks_config_v2`, `gke_config_v2`, `rke_config`, `rke2_config` and `k3s_config` (list maxitems:1)
+        The imported configuration for generic imported Clusters. Conflicts with `oke_config`, `rke2_config` and `k3s_config` (list maxitems:1)
         """
         return pulumi.get(self, "imported_config")
 
@@ -451,7 +451,7 @@ class _ClusterState:
         :param pulumi.Input[Sequence[pulumi.Input['ClusterFleetAgentDeploymentCustomizationArgs']]] fleet_agent_deployment_customizations: Optional customization for fleet agent. For Rancher v2.7.5 and above (list)
         :param pulumi.Input[_builtins.str] fleet_workspace_name: Fleet workspace name (string)
         :param pulumi.Input['ClusterGkeConfigV2Args'] gke_config_v2: The Google GKE V2 configuration for `gke` Clusters. Conflicts with `aks_config_v2`, `eks_config_v2`, `k3s_config`, `oke_config` and `rke_config`. For Rancher v2.5.8 and above (list maxitems:1)
-        :param pulumi.Input['ClusterImportedConfigArgs'] imported_config: The imported configuration for generic imported Clusters. Conflicts with `aks_config_v2`, `eks_config_v2`, `gke_config_v2`, `rke_config`, `rke2_config` and `k3s_config` (list maxitems:1)
+        :param pulumi.Input['ClusterImportedConfigArgs'] imported_config: The imported configuration for generic imported Clusters. Conflicts with `oke_config`, `rke2_config` and `k3s_config` (list maxitems:1)
         :param pulumi.Input[_builtins.bool] istio_enabled: (Computed) Is istio enabled at cluster? For Rancher v2.3.x and above (bool)
         :param pulumi.Input['ClusterK3sConfigArgs'] k3s_config: The K3S configuration for `k3s` imported Clusters. Conflicts with `aks_config_v2`, `eks_config_v2`, `gke_config_v2`, `oke_config` and `rke_config` (list maxitems:1)
         :param pulumi.Input[_builtins.str] kube_config: (Computed/Sensitive) Kube Config generated for the cluster. Note: For Rancher 2.6.0 and above, when the cluster has `cluster_auth_endpoint` enabled, the kube_config will not be available until the cluster is `connected` (string)
@@ -771,7 +771,7 @@ class _ClusterState:
     @pulumi.getter(name="importedConfig")
     def imported_config(self) -> pulumi.Input[Optional['ClusterImportedConfigArgs']]:
         """
-        The imported configuration for generic imported Clusters. Conflicts with `aks_config_v2`, `eks_config_v2`, `gke_config_v2`, `rke_config`, `rke2_config` and `k3s_config` (list maxitems:1)
+        The imported configuration for generic imported Clusters. Conflicts with `oke_config`, `rke2_config` and `k3s_config` (list maxitems:1)
         """
         return pulumi.get(self, "imported_config")
 
@@ -966,9 +966,9 @@ class Cluster(pulumi.CustomResource):
             })
         ```
 
-        ### Creating Rancher v2 imported cluster with custom configuration. For Rancher v2.11.0 and above.
+        ### Creating Rancher v2 imported cluster with custom unauthenticated private registry configuration. For Rancher v2.11.0 and above.
 
-        This configuration can be used to indicate that system images (such as the rancher-agent) should be pulled from an unauthenticated private registry. This can be used for all imported cluster types, including imported hosted clusters (AKS, EKS, GKE).
+        This configuration can be used to indicate that system images (such as the cattle-cluster-agent) should be pulled from an unauthenticated private registry. This can be used for all imported cluster types, including imported hosted clusters (AKS, EKS, GKE).
 
         ```python
         import pulumi
@@ -978,6 +978,23 @@ class Cluster(pulumi.CustomResource):
         foo_imported = rancher2.Cluster("foo-imported",
             imported_config={
                 "private_registry_url": "test.io",
+            },
+            name="foo-imported")
+        ```
+
+        ### Creating Rancher v2 imported cluster with custom authenticated private registry configuration. For Rancher v2.15.0 and above.
+
+        This configuration can be used to indicate that system images (such as the cattle-cluster-agent) should be pulled from an authenticated private registry. This can be used for all imported cluster types, including imported hosted clusters (AKS, EKS, GKE). Each entry within the `private_registry_pull_secrets` should be the name of a secret within the `fleet-default` namespace containing the registry credentials. Secrets of type `basic-auth`, `rke-auth`, and `.dockerconfigjson` are supported.
+
+        ```python
+        import pulumi
+        import pulumi_rancher2 as rancher2
+
+        # Create a new rancher2 imported Cluster with custom configuration 
+        foo_imported = rancher2.Cluster("foo-imported",
+            imported_config={
+                "private_registry_url": "test.io",
+                "private_registry_pull_secrets": ["regcred"],
             },
             name="foo-imported")
         ```
@@ -1182,7 +1199,7 @@ class Cluster(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['ClusterFleetAgentDeploymentCustomizationArgs', 'ClusterFleetAgentDeploymentCustomizationArgsDict', 'outputs.ClusterFleetAgentDeploymentCustomization']]]] fleet_agent_deployment_customizations: Optional customization for fleet agent. For Rancher v2.7.5 and above (list)
         :param pulumi.Input[_builtins.str] fleet_workspace_name: Fleet workspace name (string)
         :param pulumi.Input[Union['ClusterGkeConfigV2Args', 'ClusterGkeConfigV2ArgsDict', 'outputs.ClusterGkeConfigV2']] gke_config_v2: The Google GKE V2 configuration for `gke` Clusters. Conflicts with `aks_config_v2`, `eks_config_v2`, `k3s_config`, `oke_config` and `rke_config`. For Rancher v2.5.8 and above (list maxitems:1)
-        :param pulumi.Input[Union['ClusterImportedConfigArgs', 'ClusterImportedConfigArgsDict', 'outputs.ClusterImportedConfig']] imported_config: The imported configuration for generic imported Clusters. Conflicts with `aks_config_v2`, `eks_config_v2`, `gke_config_v2`, `rke_config`, `rke2_config` and `k3s_config` (list maxitems:1)
+        :param pulumi.Input[Union['ClusterImportedConfigArgs', 'ClusterImportedConfigArgsDict', 'outputs.ClusterImportedConfig']] imported_config: The imported configuration for generic imported Clusters. Conflicts with `oke_config`, `rke2_config` and `k3s_config` (list maxitems:1)
         :param pulumi.Input[Union['ClusterK3sConfigArgs', 'ClusterK3sConfigArgsDict', 'outputs.ClusterK3sConfig']] k3s_config: The K3S configuration for `k3s` imported Clusters. Conflicts with `aks_config_v2`, `eks_config_v2`, `gke_config_v2`, `oke_config` and `rke_config` (list maxitems:1)
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels for the Cluster (map)
         :param pulumi.Input[_builtins.str] name: The name of the Cluster (string)
@@ -1244,9 +1261,9 @@ class Cluster(pulumi.CustomResource):
             })
         ```
 
-        ### Creating Rancher v2 imported cluster with custom configuration. For Rancher v2.11.0 and above.
+        ### Creating Rancher v2 imported cluster with custom unauthenticated private registry configuration. For Rancher v2.11.0 and above.
 
-        This configuration can be used to indicate that system images (such as the rancher-agent) should be pulled from an unauthenticated private registry. This can be used for all imported cluster types, including imported hosted clusters (AKS, EKS, GKE).
+        This configuration can be used to indicate that system images (such as the cattle-cluster-agent) should be pulled from an unauthenticated private registry. This can be used for all imported cluster types, including imported hosted clusters (AKS, EKS, GKE).
 
         ```python
         import pulumi
@@ -1256,6 +1273,23 @@ class Cluster(pulumi.CustomResource):
         foo_imported = rancher2.Cluster("foo-imported",
             imported_config={
                 "private_registry_url": "test.io",
+            },
+            name="foo-imported")
+        ```
+
+        ### Creating Rancher v2 imported cluster with custom authenticated private registry configuration. For Rancher v2.15.0 and above.
+
+        This configuration can be used to indicate that system images (such as the cattle-cluster-agent) should be pulled from an authenticated private registry. This can be used for all imported cluster types, including imported hosted clusters (AKS, EKS, GKE). Each entry within the `private_registry_pull_secrets` should be the name of a secret within the `fleet-default` namespace containing the registry credentials. Secrets of type `basic-auth`, `rke-auth`, and `.dockerconfigjson` are supported.
+
+        ```python
+        import pulumi
+        import pulumi_rancher2 as rancher2
+
+        # Create a new rancher2 imported Cluster with custom configuration 
+        foo_imported = rancher2.Cluster("foo-imported",
+            imported_config={
+                "private_registry_url": "test.io",
+                "private_registry_pull_secrets": ["regcred"],
             },
             name="foo-imported")
         ```
@@ -1588,7 +1622,7 @@ class Cluster(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['ClusterFleetAgentDeploymentCustomizationArgs', 'ClusterFleetAgentDeploymentCustomizationArgsDict', 'outputs.ClusterFleetAgentDeploymentCustomization']]]] fleet_agent_deployment_customizations: Optional customization for fleet agent. For Rancher v2.7.5 and above (list)
         :param pulumi.Input[_builtins.str] fleet_workspace_name: Fleet workspace name (string)
         :param pulumi.Input[Union['ClusterGkeConfigV2Args', 'ClusterGkeConfigV2ArgsDict', 'outputs.ClusterGkeConfigV2']] gke_config_v2: The Google GKE V2 configuration for `gke` Clusters. Conflicts with `aks_config_v2`, `eks_config_v2`, `k3s_config`, `oke_config` and `rke_config`. For Rancher v2.5.8 and above (list maxitems:1)
-        :param pulumi.Input[Union['ClusterImportedConfigArgs', 'ClusterImportedConfigArgsDict', 'outputs.ClusterImportedConfig']] imported_config: The imported configuration for generic imported Clusters. Conflicts with `aks_config_v2`, `eks_config_v2`, `gke_config_v2`, `rke_config`, `rke2_config` and `k3s_config` (list maxitems:1)
+        :param pulumi.Input[Union['ClusterImportedConfigArgs', 'ClusterImportedConfigArgsDict', 'outputs.ClusterImportedConfig']] imported_config: The imported configuration for generic imported Clusters. Conflicts with `oke_config`, `rke2_config` and `k3s_config` (list maxitems:1)
         :param pulumi.Input[_builtins.bool] istio_enabled: (Computed) Is istio enabled at cluster? For Rancher v2.3.x and above (bool)
         :param pulumi.Input[Union['ClusterK3sConfigArgs', 'ClusterK3sConfigArgsDict', 'outputs.ClusterK3sConfig']] k3s_config: The K3S configuration for `k3s` imported Clusters. Conflicts with `aks_config_v2`, `eks_config_v2`, `gke_config_v2`, `oke_config` and `rke_config` (list maxitems:1)
         :param pulumi.Input[_builtins.str] kube_config: (Computed/Sensitive) Kube Config generated for the cluster. Note: For Rancher 2.6.0 and above, when the cluster has `cluster_auth_endpoint` enabled, the kube_config will not be available until the cluster is `connected` (string)
@@ -1866,7 +1900,7 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter(name="importedConfig")
     def imported_config(self) -> pulumi.Output[Optional['outputs.ClusterImportedConfig']]:
         """
-        The imported configuration for generic imported Clusters. Conflicts with `aks_config_v2`, `eks_config_v2`, `gke_config_v2`, `rke_config`, `rke2_config` and `k3s_config` (list maxitems:1)
+        The imported configuration for generic imported Clusters. Conflicts with `oke_config`, `rke2_config` and `k3s_config` (list maxitems:1)
         """
         return pulumi.get(self, "imported_config")
 

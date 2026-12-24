@@ -126,6 +126,11 @@ public final class ClusterGkeConfigV2 {
      */
     private @Nullable String region;
     /**
+     * @return The GKE release channel to enroll the cluster in. One of Rapid, Regular, Stable or Extended.
+     * 
+     */
+    private @Nullable String releaseChannel;
+    /**
      * @return The GKE cluster subnetwork
      * 
      */
@@ -285,6 +290,13 @@ public final class ClusterGkeConfigV2 {
         return Optional.ofNullable(this.region);
     }
     /**
+     * @return The GKE release channel to enroll the cluster in. One of Rapid, Regular, Stable or Extended.
+     * 
+     */
+    public Optional<String> releaseChannel() {
+        return Optional.ofNullable(this.releaseChannel);
+    }
+    /**
      * @return The GKE cluster subnetwork
      * 
      */
@@ -329,6 +341,7 @@ public final class ClusterGkeConfigV2 {
         private @Nullable ClusterGkeConfigV2PrivateClusterConfig privateClusterConfig;
         private String projectId;
         private @Nullable String region;
+        private @Nullable String releaseChannel;
         private @Nullable String subnetwork;
         private @Nullable String zone;
         public Builder() {}
@@ -355,6 +368,7 @@ public final class ClusterGkeConfigV2 {
     	      this.privateClusterConfig = defaults.privateClusterConfig;
     	      this.projectId = defaults.projectId;
     	      this.region = defaults.region;
+    	      this.releaseChannel = defaults.releaseChannel;
     	      this.subnetwork = defaults.subnetwork;
     	      this.zone = defaults.zone;
         }
@@ -498,6 +512,12 @@ public final class ClusterGkeConfigV2 {
             return this;
         }
         @CustomType.Setter
+        public Builder releaseChannel(@Nullable String releaseChannel) {
+
+            this.releaseChannel = releaseChannel;
+            return this;
+        }
+        @CustomType.Setter
         public Builder subnetwork(@Nullable String subnetwork) {
 
             this.subnetwork = subnetwork;
@@ -532,6 +552,7 @@ public final class ClusterGkeConfigV2 {
             _resultValue.privateClusterConfig = privateClusterConfig;
             _resultValue.projectId = projectId;
             _resultValue.region = region;
+            _resultValue.releaseChannel = releaseChannel;
             _resultValue.subnetwork = subnetwork;
             _resultValue.zone = zone;
             return _resultValue;

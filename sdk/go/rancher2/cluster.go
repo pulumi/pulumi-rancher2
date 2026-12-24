@@ -94,9 +94,9 @@ import (
 //
 // ```
 //
-// ### Creating Rancher v2 imported cluster with custom configuration. For Rancher v2.11.0 and above.
+// ### Creating Rancher v2 imported cluster with custom unauthenticated private registry configuration. For Rancher v2.11.0 and above.
 //
-// This configuration can be used to indicate that system images (such as the rancher-agent) should be pulled from an unauthenticated private registry. This can be used for all imported cluster types, including imported hosted clusters (AKS, EKS, GKE).
+// This configuration can be used to indicate that system images (such as the cattle-cluster-agent) should be pulled from an unauthenticated private registry. This can be used for all imported cluster types, including imported hosted clusters (AKS, EKS, GKE).
 //
 // ```go
 // package main
@@ -114,6 +114,41 @@ import (
 //			_, err := rancher2.NewCluster(ctx, "foo-imported", &rancher2.ClusterArgs{
 //				ImportedConfig: &rancher2.ClusterImportedConfigArgs{
 //					PrivateRegistryUrl: pulumi.String("test.io"),
+//				},
+//				Name: pulumi.String("foo-imported"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### Creating Rancher v2 imported cluster with custom authenticated private registry configuration. For Rancher v2.15.0 and above.
+//
+// This configuration can be used to indicate that system images (such as the cattle-cluster-agent) should be pulled from an authenticated private registry. This can be used for all imported cluster types, including imported hosted clusters (AKS, EKS, GKE). Each entry within the `privateRegistryPullSecrets` should be the name of a secret within the `fleet-default` namespace containing the registry credentials. Secrets of type `basic-auth`, `rke-auth`, and `.dockerconfigjson` are supported.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-rancher2/sdk/v13/go/rancher2"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			// Create a new rancher2 imported Cluster with custom configuration
+//			_, err := rancher2.NewCluster(ctx, "foo-imported", &rancher2.ClusterArgs{
+//				ImportedConfig: &rancher2.ClusterImportedConfigArgs{
+//					PrivateRegistryUrl: pulumi.String("test.io"),
+//					PrivateRegistryPullSecrets: pulumi.StringArray{
+//						pulumi.String("regcred"),
+//					},
 //				},
 //				Name: pulumi.String("foo-imported"),
 //			})
@@ -437,7 +472,7 @@ type Cluster struct {
 	FleetWorkspaceName pulumi.StringOutput `pulumi:"fleetWorkspaceName"`
 	// The Google GKE V2 configuration for `gke` Clusters. Conflicts with `aksConfigV2`, `eksConfigV2`, `k3sConfig`, `okeConfig` and `rkeConfig`. For Rancher v2.5.8 and above (list maxitems:1)
 	GkeConfigV2 ClusterGkeConfigV2PtrOutput `pulumi:"gkeConfigV2"`
-	// The imported configuration for generic imported Clusters. Conflicts with `aksConfigV2`, `eksConfigV2`, `gkeConfigV2`, `rkeConfig`, `rke2Config` and `k3sConfig` (list maxitems:1)
+	// The imported configuration for generic imported Clusters. Conflicts with `okeConfig`, `rke2Config` and `k3sConfig` (list maxitems:1)
 	ImportedConfig ClusterImportedConfigPtrOutput `pulumi:"importedConfig"`
 	// (Computed) Is istio enabled at cluster? For Rancher v2.3.x and above (bool)
 	IstioEnabled pulumi.BoolOutput `pulumi:"istioEnabled"`
@@ -536,7 +571,7 @@ type clusterState struct {
 	FleetWorkspaceName *string `pulumi:"fleetWorkspaceName"`
 	// The Google GKE V2 configuration for `gke` Clusters. Conflicts with `aksConfigV2`, `eksConfigV2`, `k3sConfig`, `okeConfig` and `rkeConfig`. For Rancher v2.5.8 and above (list maxitems:1)
 	GkeConfigV2 *ClusterGkeConfigV2 `pulumi:"gkeConfigV2"`
-	// The imported configuration for generic imported Clusters. Conflicts with `aksConfigV2`, `eksConfigV2`, `gkeConfigV2`, `rkeConfig`, `rke2Config` and `k3sConfig` (list maxitems:1)
+	// The imported configuration for generic imported Clusters. Conflicts with `okeConfig`, `rke2Config` and `k3sConfig` (list maxitems:1)
 	ImportedConfig *ClusterImportedConfig `pulumi:"importedConfig"`
 	// (Computed) Is istio enabled at cluster? For Rancher v2.3.x and above (bool)
 	IstioEnabled *bool `pulumi:"istioEnabled"`
@@ -601,7 +636,7 @@ type ClusterState struct {
 	FleetWorkspaceName pulumi.StringPtrInput
 	// The Google GKE V2 configuration for `gke` Clusters. Conflicts with `aksConfigV2`, `eksConfigV2`, `k3sConfig`, `okeConfig` and `rkeConfig`. For Rancher v2.5.8 and above (list maxitems:1)
 	GkeConfigV2 ClusterGkeConfigV2PtrInput
-	// The imported configuration for generic imported Clusters. Conflicts with `aksConfigV2`, `eksConfigV2`, `gkeConfigV2`, `rkeConfig`, `rke2Config` and `k3sConfig` (list maxitems:1)
+	// The imported configuration for generic imported Clusters. Conflicts with `okeConfig`, `rke2Config` and `k3sConfig` (list maxitems:1)
 	ImportedConfig ClusterImportedConfigPtrInput
 	// (Computed) Is istio enabled at cluster? For Rancher v2.3.x and above (bool)
 	IstioEnabled pulumi.BoolPtrInput
@@ -666,7 +701,7 @@ type clusterArgs struct {
 	FleetWorkspaceName *string `pulumi:"fleetWorkspaceName"`
 	// The Google GKE V2 configuration for `gke` Clusters. Conflicts with `aksConfigV2`, `eksConfigV2`, `k3sConfig`, `okeConfig` and `rkeConfig`. For Rancher v2.5.8 and above (list maxitems:1)
 	GkeConfigV2 *ClusterGkeConfigV2 `pulumi:"gkeConfigV2"`
-	// The imported configuration for generic imported Clusters. Conflicts with `aksConfigV2`, `eksConfigV2`, `gkeConfigV2`, `rkeConfig`, `rke2Config` and `k3sConfig` (list maxitems:1)
+	// The imported configuration for generic imported Clusters. Conflicts with `okeConfig`, `rke2Config` and `k3sConfig` (list maxitems:1)
 	ImportedConfig *ClusterImportedConfig `pulumi:"importedConfig"`
 	// The K3S configuration for `k3s` imported Clusters. Conflicts with `aksConfigV2`, `eksConfigV2`, `gkeConfigV2`, `okeConfig` and `rkeConfig` (list maxitems:1)
 	K3sConfig *ClusterK3sConfig `pulumi:"k3sConfig"`
@@ -716,7 +751,7 @@ type ClusterArgs struct {
 	FleetWorkspaceName pulumi.StringPtrInput
 	// The Google GKE V2 configuration for `gke` Clusters. Conflicts with `aksConfigV2`, `eksConfigV2`, `k3sConfig`, `okeConfig` and `rkeConfig`. For Rancher v2.5.8 and above (list maxitems:1)
 	GkeConfigV2 ClusterGkeConfigV2PtrInput
-	// The imported configuration for generic imported Clusters. Conflicts with `aksConfigV2`, `eksConfigV2`, `gkeConfigV2`, `rkeConfig`, `rke2Config` and `k3sConfig` (list maxitems:1)
+	// The imported configuration for generic imported Clusters. Conflicts with `okeConfig`, `rke2Config` and `k3sConfig` (list maxitems:1)
 	ImportedConfig ClusterImportedConfigPtrInput
 	// The K3S configuration for `k3s` imported Clusters. Conflicts with `aksConfigV2`, `eksConfigV2`, `gkeConfigV2`, `okeConfig` and `rkeConfig` (list maxitems:1)
 	K3sConfig ClusterK3sConfigPtrInput
@@ -925,7 +960,7 @@ func (o ClusterOutput) GkeConfigV2() ClusterGkeConfigV2PtrOutput {
 	return o.ApplyT(func(v *Cluster) ClusterGkeConfigV2PtrOutput { return v.GkeConfigV2 }).(ClusterGkeConfigV2PtrOutput)
 }
 
-// The imported configuration for generic imported Clusters. Conflicts with `aksConfigV2`, `eksConfigV2`, `gkeConfigV2`, `rkeConfig`, `rke2Config` and `k3sConfig` (list maxitems:1)
+// The imported configuration for generic imported Clusters. Conflicts with `okeConfig`, `rke2Config` and `k3sConfig` (list maxitems:1)
 func (o ClusterOutput) ImportedConfig() ClusterImportedConfigPtrOutput {
 	return o.ApplyT(func(v *Cluster) ClusterImportedConfigPtrOutput { return v.ImportedConfig }).(ClusterImportedConfigPtrOutput)
 }

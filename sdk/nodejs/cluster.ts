@@ -60,9 +60,9 @@ import * as utilities from "./utilities";
  * });
  * ```
  *
- * ### Creating Rancher v2 imported cluster with custom configuration. For Rancher v2.11.0 and above.
+ * ### Creating Rancher v2 imported cluster with custom unauthenticated private registry configuration. For Rancher v2.11.0 and above.
  *
- * This configuration can be used to indicate that system images (such as the rancher-agent) should be pulled from an unauthenticated private registry. This can be used for all imported cluster types, including imported hosted clusters (AKS, EKS, GKE).
+ * This configuration can be used to indicate that system images (such as the cattle-cluster-agent) should be pulled from an unauthenticated private registry. This can be used for all imported cluster types, including imported hosted clusters (AKS, EKS, GKE).
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
@@ -72,6 +72,24 @@ import * as utilities from "./utilities";
  * const foo_imported = new rancher2.Cluster("foo-imported", {
  *     importedConfig: {
  *         privateRegistryUrl: "test.io",
+ *     },
+ *     name: "foo-imported",
+ * });
+ * ```
+ *
+ * ### Creating Rancher v2 imported cluster with custom authenticated private registry configuration. For Rancher v2.15.0 and above.
+ *
+ * This configuration can be used to indicate that system images (such as the cattle-cluster-agent) should be pulled from an authenticated private registry. This can be used for all imported cluster types, including imported hosted clusters (AKS, EKS, GKE). Each entry within the `privateRegistryPullSecrets` should be the name of a secret within the `fleet-default` namespace containing the registry credentials. Secrets of type `basic-auth`, `rke-auth`, and `.dockerconfigjson` are supported.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as rancher2 from "@pulumi/rancher2";
+ *
+ * // Create a new rancher2 imported Cluster with custom configuration 
+ * const foo_imported = new rancher2.Cluster("foo-imported", {
+ *     importedConfig: {
+ *         privateRegistryUrl: "test.io",
+ *         privateRegistryPullSecrets: ["regcred"],
  *     },
  *     name: "foo-imported",
  * });
@@ -388,7 +406,7 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly gkeConfigV2: pulumi.Output<outputs.ClusterGkeConfigV2 | undefined>;
     /**
-     * The imported configuration for generic imported Clusters. Conflicts with `aksConfigV2`, `eksConfigV2`, `gkeConfigV2`, `rkeConfig`, `rke2Config` and `k3sConfig` (list maxitems:1)
+     * The imported configuration for generic imported Clusters. Conflicts with `okeConfig`, `rke2Config` and `k3sConfig` (list maxitems:1)
      */
     declare public readonly importedConfig: pulumi.Output<outputs.ClusterImportedConfig | undefined>;
     /**
@@ -598,7 +616,7 @@ export interface ClusterState {
      */
     gkeConfigV2?: pulumi.Input<inputs.ClusterGkeConfigV2 | undefined>;
     /**
-     * The imported configuration for generic imported Clusters. Conflicts with `aksConfigV2`, `eksConfigV2`, `gkeConfigV2`, `rkeConfig`, `rke2Config` and `k3sConfig` (list maxitems:1)
+     * The imported configuration for generic imported Clusters. Conflicts with `okeConfig`, `rke2Config` and `k3sConfig` (list maxitems:1)
      */
     importedConfig?: pulumi.Input<inputs.ClusterImportedConfig | undefined>;
     /**
@@ -708,7 +726,7 @@ export interface ClusterArgs {
      */
     gkeConfigV2?: pulumi.Input<inputs.ClusterGkeConfigV2 | undefined>;
     /**
-     * The imported configuration for generic imported Clusters. Conflicts with `aksConfigV2`, `eksConfigV2`, `gkeConfigV2`, `rkeConfig`, `rke2Config` and `k3sConfig` (list maxitems:1)
+     * The imported configuration for generic imported Clusters. Conflicts with `okeConfig`, `rke2Config` and `k3sConfig` (list maxitems:1)
      */
     importedConfig?: pulumi.Input<inputs.ClusterImportedConfig | undefined>;
     /**

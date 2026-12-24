@@ -5,6 +5,7 @@ package com.pulumi.rancher2.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -12,12 +13,24 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ClusterImportedConfig {
     /**
+     * @return Private registry image pull secrets
+     * 
+     */
+    private @Nullable List<String> privateRegistryPullSecrets;
+    /**
      * @return Private registry URL
      * 
      */
     private @Nullable String privateRegistryUrl;
 
     private ClusterImportedConfig() {}
+    /**
+     * @return Private registry image pull secrets
+     * 
+     */
+    public List<String> privateRegistryPullSecrets() {
+        return this.privateRegistryPullSecrets == null ? List.of() : this.privateRegistryPullSecrets;
+    }
     /**
      * @return Private registry URL
      * 
@@ -35,13 +48,24 @@ public final class ClusterImportedConfig {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable List<String> privateRegistryPullSecrets;
         private @Nullable String privateRegistryUrl;
         public Builder() {}
         public Builder(ClusterImportedConfig defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.privateRegistryPullSecrets = defaults.privateRegistryPullSecrets;
     	      this.privateRegistryUrl = defaults.privateRegistryUrl;
         }
 
+        @CustomType.Setter
+        public Builder privateRegistryPullSecrets(@Nullable List<String> privateRegistryPullSecrets) {
+
+            this.privateRegistryPullSecrets = privateRegistryPullSecrets;
+            return this;
+        }
+        public Builder privateRegistryPullSecrets(String... privateRegistryPullSecrets) {
+            return privateRegistryPullSecrets(List.of(privateRegistryPullSecrets));
+        }
         @CustomType.Setter
         public Builder privateRegistryUrl(@Nullable String privateRegistryUrl) {
 
@@ -50,6 +74,7 @@ public final class ClusterImportedConfig {
         }
         public ClusterImportedConfig build() {
             final var _resultValue = new ClusterImportedConfig();
+            _resultValue.privateRegistryPullSecrets = privateRegistryPullSecrets;
             _resultValue.privateRegistryUrl = privateRegistryUrl;
             return _resultValue;
         }

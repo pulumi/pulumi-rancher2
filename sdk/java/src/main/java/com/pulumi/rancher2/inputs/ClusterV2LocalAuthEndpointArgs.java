@@ -61,12 +61,28 @@ public final class ClusterV2LocalAuthEndpointArgs extends com.pulumi.resources.R
         return Optional.ofNullable(this.fqdn);
     }
 
+    /**
+     * Use the cluster&#39;s internally generated CA certificate for the authorized cluster endpoint instead of manually specifying `caCerts`. This option should only be used when the cluster is reachable through an endpoint, such as a load balancer, and the endpoint FQDN is included in the API server certificate&#39;s SANs (configured through `tls-san` in `machineGlobalConfig`). Requires `fqdn` to be configured and is mutually exclusive with `caCerts`. During refresh, the provider compares the internally generated CA with the CA configured on the authorized cluster endpoint without making any changes to Rancher. If the internal CA is non-empty and differs from the endpoint CA, Terraform will detect the difference and show an in-place synchronization update in the next plan. A subsequent `pulumi up` fetches the current internal CA and applies it to the endpoint. This behavior supports scenarios where the CA becomes available only after cluster creation, as well as cases where the cluster&#39;s root CA is replaced later. If the fetched CA is empty, the provider preserves any existing endpoint CA and does not schedule a synchronization update. An empty CA does not cause an error. Real API and network errors still cause the operation to fail.
+     * 
+     */
+    @Import(name="useInternalCaCerts")
+    private @Nullable Output<Boolean> useInternalCaCerts;
+
+    /**
+     * @return Use the cluster&#39;s internally generated CA certificate for the authorized cluster endpoint instead of manually specifying `caCerts`. This option should only be used when the cluster is reachable through an endpoint, such as a load balancer, and the endpoint FQDN is included in the API server certificate&#39;s SANs (configured through `tls-san` in `machineGlobalConfig`). Requires `fqdn` to be configured and is mutually exclusive with `caCerts`. During refresh, the provider compares the internally generated CA with the CA configured on the authorized cluster endpoint without making any changes to Rancher. If the internal CA is non-empty and differs from the endpoint CA, Terraform will detect the difference and show an in-place synchronization update in the next plan. A subsequent `pulumi up` fetches the current internal CA and applies it to the endpoint. This behavior supports scenarios where the CA becomes available only after cluster creation, as well as cases where the cluster&#39;s root CA is replaced later. If the fetched CA is empty, the provider preserves any existing endpoint CA and does not schedule a synchronization update. An empty CA does not cause an error. Real API and network errors still cause the operation to fail.
+     * 
+     */
+    public Optional<Output<Boolean>> useInternalCaCerts() {
+        return Optional.ofNullable(this.useInternalCaCerts);
+    }
+
     private ClusterV2LocalAuthEndpointArgs() {}
 
     private ClusterV2LocalAuthEndpointArgs(ClusterV2LocalAuthEndpointArgs $) {
         this.caCerts = $.caCerts;
         this.enabled = $.enabled;
         this.fqdn = $.fqdn;
+        this.useInternalCaCerts = $.useInternalCaCerts;
     }
 
     public static Builder builder() {
@@ -148,6 +164,27 @@ public final class ClusterV2LocalAuthEndpointArgs extends com.pulumi.resources.R
          */
         public Builder fqdn(String fqdn) {
             return fqdn(Output.of(fqdn));
+        }
+
+        /**
+         * @param useInternalCaCerts Use the cluster&#39;s internally generated CA certificate for the authorized cluster endpoint instead of manually specifying `caCerts`. This option should only be used when the cluster is reachable through an endpoint, such as a load balancer, and the endpoint FQDN is included in the API server certificate&#39;s SANs (configured through `tls-san` in `machineGlobalConfig`). Requires `fqdn` to be configured and is mutually exclusive with `caCerts`. During refresh, the provider compares the internally generated CA with the CA configured on the authorized cluster endpoint without making any changes to Rancher. If the internal CA is non-empty and differs from the endpoint CA, Terraform will detect the difference and show an in-place synchronization update in the next plan. A subsequent `pulumi up` fetches the current internal CA and applies it to the endpoint. This behavior supports scenarios where the CA becomes available only after cluster creation, as well as cases where the cluster&#39;s root CA is replaced later. If the fetched CA is empty, the provider preserves any existing endpoint CA and does not schedule a synchronization update. An empty CA does not cause an error. Real API and network errors still cause the operation to fail.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder useInternalCaCerts(@Nullable Output<Boolean> useInternalCaCerts) {
+            $.useInternalCaCerts = useInternalCaCerts;
+            return this;
+        }
+
+        /**
+         * @param useInternalCaCerts Use the cluster&#39;s internally generated CA certificate for the authorized cluster endpoint instead of manually specifying `caCerts`. This option should only be used when the cluster is reachable through an endpoint, such as a load balancer, and the endpoint FQDN is included in the API server certificate&#39;s SANs (configured through `tls-san` in `machineGlobalConfig`). Requires `fqdn` to be configured and is mutually exclusive with `caCerts`. During refresh, the provider compares the internally generated CA with the CA configured on the authorized cluster endpoint without making any changes to Rancher. If the internal CA is non-empty and differs from the endpoint CA, Terraform will detect the difference and show an in-place synchronization update in the next plan. A subsequent `pulumi up` fetches the current internal CA and applies it to the endpoint. This behavior supports scenarios where the CA becomes available only after cluster creation, as well as cases where the cluster&#39;s root CA is replaced later. If the fetched CA is empty, the provider preserves any existing endpoint CA and does not schedule a synchronization update. An empty CA does not cause an error. Real API and network errors still cause the operation to fail.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder useInternalCaCerts(Boolean useInternalCaCerts) {
+            return useInternalCaCerts(Output.of(useInternalCaCerts));
         }
 
         public ClusterV2LocalAuthEndpointArgs build() {

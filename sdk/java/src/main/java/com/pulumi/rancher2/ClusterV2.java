@@ -1430,6 +1430,20 @@ public class ClusterV2 extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.localAuthEndpoint);
     }
     /**
+     * (Computed, bool) Whether the authorized cluster endpoint requires internal CA synchronization. Users cannot configure this field.
+     * 
+     */
+    @Export(name="localAuthEndpointCaSyncRequired", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> localAuthEndpointCaSyncRequired;
+
+    /**
+     * @return (Computed, bool) Whether the authorized cluster endpoint requires internal CA synchronization. Users cannot configure this field.
+     * 
+     */
+    public Output<Boolean> localAuthEndpointCaSyncRequired() {
+        return this.localAuthEndpointCaSyncRequired;
+    }
+    /**
      * The name of the cluster.
      * 
      */

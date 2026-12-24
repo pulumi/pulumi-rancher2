@@ -30,6 +30,12 @@ namespace Pulumi.Rancher2.Inputs
         [Input("fqdn")]
         public Input<string>? Fqdn { get; set; }
 
+        /// <summary>
+        /// Use the cluster's internally generated CA certificate for the authorized cluster endpoint instead of manually specifying `CaCerts`. This option should only be used when the cluster is reachable through an endpoint, such as a load balancer, and the endpoint FQDN is included in the API server certificate's SANs (configured through `tls-san` in `MachineGlobalConfig`). Requires `Fqdn` to be configured and is mutually exclusive with `CaCerts`. During refresh, the provider compares the internally generated CA with the CA configured on the authorized cluster endpoint without making any changes to Rancher. If the internal CA is non-empty and differs from the endpoint CA, Terraform will detect the difference and show an in-place synchronization update in the next plan. A subsequent `pulumi up` fetches the current internal CA and applies it to the endpoint. This behavior supports scenarios where the CA becomes available only after cluster creation, as well as cases where the cluster's root CA is replaced later. If the fetched CA is empty, the provider preserves any existing endpoint CA and does not schedule a synchronization update. An empty CA does not cause an error. Real API and network errors still cause the operation to fail.
+        /// </summary>
+        [Input("useInternalCaCerts")]
+        public Input<bool>? UseInternalCaCerts { get; set; }
+
         public ClusterV2LocalAuthEndpointGetArgs()
         {
         }

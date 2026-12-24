@@ -6,6 +6,7 @@ package com.pulumi.rancher2.inputs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -14,6 +15,21 @@ import javax.annotation.Nullable;
 public final class ClusterImportedConfigArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final ClusterImportedConfigArgs Empty = new ClusterImportedConfigArgs();
+
+    /**
+     * Private registry image pull secrets
+     * 
+     */
+    @Import(name="privateRegistryPullSecrets")
+    private @Nullable Output<List<String>> privateRegistryPullSecrets;
+
+    /**
+     * @return Private registry image pull secrets
+     * 
+     */
+    public Optional<Output<List<String>>> privateRegistryPullSecrets() {
+        return Optional.ofNullable(this.privateRegistryPullSecrets);
+    }
 
     /**
      * Private registry URL
@@ -33,6 +49,7 @@ public final class ClusterImportedConfigArgs extends com.pulumi.resources.Resour
     private ClusterImportedConfigArgs() {}
 
     private ClusterImportedConfigArgs(ClusterImportedConfigArgs $) {
+        this.privateRegistryPullSecrets = $.privateRegistryPullSecrets;
         this.privateRegistryUrl = $.privateRegistryUrl;
     }
 
@@ -52,6 +69,37 @@ public final class ClusterImportedConfigArgs extends com.pulumi.resources.Resour
 
         public Builder(ClusterImportedConfigArgs defaults) {
             $ = new ClusterImportedConfigArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param privateRegistryPullSecrets Private registry image pull secrets
+         * 
+         * @return builder
+         * 
+         */
+        public Builder privateRegistryPullSecrets(@Nullable Output<List<String>> privateRegistryPullSecrets) {
+            $.privateRegistryPullSecrets = privateRegistryPullSecrets;
+            return this;
+        }
+
+        /**
+         * @param privateRegistryPullSecrets Private registry image pull secrets
+         * 
+         * @return builder
+         * 
+         */
+        public Builder privateRegistryPullSecrets(List<String> privateRegistryPullSecrets) {
+            return privateRegistryPullSecrets(Output.of(privateRegistryPullSecrets));
+        }
+
+        /**
+         * @param privateRegistryPullSecrets Private registry image pull secrets
+         * 
+         * @return builder
+         * 
+         */
+        public Builder privateRegistryPullSecrets(String... privateRegistryPullSecrets) {
+            return privateRegistryPullSecrets(List.of(privateRegistryPullSecrets));
         }
 
         /**

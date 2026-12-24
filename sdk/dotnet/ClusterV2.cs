@@ -1118,6 +1118,12 @@ namespace Pulumi.Rancher2
         public Output<Outputs.ClusterV2LocalAuthEndpoint?> LocalAuthEndpoint { get; private set; } = null!;
 
         /// <summary>
+        /// (Computed, bool) Whether the authorized cluster endpoint requires internal CA synchronization. Users cannot configure this field.
+        /// </summary>
+        [Output("localAuthEndpointCaSyncRequired")]
+        public Output<bool> LocalAuthEndpointCaSyncRequired { get; private set; } = null!;
+
+        /// <summary>
         /// The name of the cluster.
         /// </summary>
         [Output("name")]
@@ -1447,6 +1453,12 @@ namespace Pulumi.Rancher2
         /// </summary>
         [Input("localAuthEndpoint")]
         public Input<Inputs.ClusterV2LocalAuthEndpointGetArgs>? LocalAuthEndpoint { get; set; }
+
+        /// <summary>
+        /// (Computed, bool) Whether the authorized cluster endpoint requires internal CA synchronization. Users cannot configure this field.
+        /// </summary>
+        [Input("localAuthEndpointCaSyncRequired")]
+        public Input<bool>? LocalAuthEndpointCaSyncRequired { get; set; }
 
         /// <summary>
         /// The name of the cluster.

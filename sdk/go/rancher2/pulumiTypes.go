@@ -5667,6 +5667,8 @@ type ClusterGkeConfigV2 struct {
 	ProjectId string `pulumi:"projectId"`
 	// The GKE cluster region. Required if `zone` is empty
 	Region *string `pulumi:"region"`
+	// The GKE release channel to enroll the cluster in. One of Rapid, Regular, Stable or Extended.
+	ReleaseChannel *string `pulumi:"releaseChannel"`
 	// The GKE cluster subnetwork
 	Subnetwork *string `pulumi:"subnetwork"`
 	// The GKE cluster zone. Required if `region` is empty
@@ -5727,6 +5729,8 @@ type ClusterGkeConfigV2Args struct {
 	ProjectId pulumi.StringInput `pulumi:"projectId"`
 	// The GKE cluster region. Required if `zone` is empty
 	Region pulumi.StringPtrInput `pulumi:"region"`
+	// The GKE release channel to enroll the cluster in. One of Rapid, Regular, Stable or Extended.
+	ReleaseChannel pulumi.StringPtrInput `pulumi:"releaseChannel"`
 	// The GKE cluster subnetwork
 	Subnetwork pulumi.StringPtrInput `pulumi:"subnetwork"`
 	// The GKE cluster zone. Required if `region` is empty
@@ -5915,6 +5919,11 @@ func (o ClusterGkeConfigV2Output) ProjectId() pulumi.StringOutput {
 // The GKE cluster region. Required if `zone` is empty
 func (o ClusterGkeConfigV2Output) Region() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterGkeConfigV2) *string { return v.Region }).(pulumi.StringPtrOutput)
+}
+
+// The GKE release channel to enroll the cluster in. One of Rapid, Regular, Stable or Extended.
+func (o ClusterGkeConfigV2Output) ReleaseChannel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClusterGkeConfigV2) *string { return v.ReleaseChannel }).(pulumi.StringPtrOutput)
 }
 
 // The GKE cluster subnetwork
@@ -6158,6 +6167,16 @@ func (o ClusterGkeConfigV2PtrOutput) Region() pulumi.StringPtrOutput {
 			return nil
 		}
 		return v.Region
+	}).(pulumi.StringPtrOutput)
+}
+
+// The GKE release channel to enroll the cluster in. One of Rapid, Regular, Stable or Extended.
+func (o ClusterGkeConfigV2PtrOutput) ReleaseChannel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClusterGkeConfigV2) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ReleaseChannel
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -7990,6 +8009,8 @@ func (o ClusterGkeConfigV2PrivateClusterConfigPtrOutput) MasterIpv4CidrBlock() p
 }
 
 type ClusterImportedConfig struct {
+	// Private registry image pull secrets
+	PrivateRegistryPullSecrets []string `pulumi:"privateRegistryPullSecrets"`
 	// Private registry URL
 	PrivateRegistryUrl *string `pulumi:"privateRegistryUrl"`
 }
@@ -8006,6 +8027,8 @@ type ClusterImportedConfigInput interface {
 }
 
 type ClusterImportedConfigArgs struct {
+	// Private registry image pull secrets
+	PrivateRegistryPullSecrets pulumi.StringArrayInput `pulumi:"privateRegistryPullSecrets"`
 	// Private registry URL
 	PrivateRegistryUrl pulumi.StringPtrInput `pulumi:"privateRegistryUrl"`
 }
@@ -8087,6 +8110,11 @@ func (o ClusterImportedConfigOutput) ToClusterImportedConfigPtrOutputWithContext
 	}).(ClusterImportedConfigPtrOutput)
 }
 
+// Private registry image pull secrets
+func (o ClusterImportedConfigOutput) PrivateRegistryPullSecrets() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ClusterImportedConfig) []string { return v.PrivateRegistryPullSecrets }).(pulumi.StringArrayOutput)
+}
+
 // Private registry URL
 func (o ClusterImportedConfigOutput) PrivateRegistryUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterImportedConfig) *string { return v.PrivateRegistryUrl }).(pulumi.StringPtrOutput)
@@ -8114,6 +8142,16 @@ func (o ClusterImportedConfigPtrOutput) Elem() ClusterImportedConfigOutput {
 		var ret ClusterImportedConfig
 		return ret
 	}).(ClusterImportedConfigOutput)
+}
+
+// Private registry image pull secrets
+func (o ClusterImportedConfigPtrOutput) PrivateRegistryPullSecrets() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *ClusterImportedConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.PrivateRegistryPullSecrets
+	}).(pulumi.StringArrayOutput)
 }
 
 // Private registry URL
@@ -11856,6 +11894,8 @@ type ClusterV2LocalAuthEndpoint struct {
 	Enabled *bool `pulumi:"enabled"`
 	// FQDN for the authorized cluster endpoint. If one is entered, it should point to the downstream cluster.
 	Fqdn *string `pulumi:"fqdn"`
+	// Use the cluster's internally generated CA certificate for the authorized cluster endpoint instead of manually specifying `caCerts`. This option should only be used when the cluster is reachable through an endpoint, such as a load balancer, and the endpoint FQDN is included in the API server certificate's SANs (configured through `tls-san` in `machineGlobalConfig`). Requires `fqdn` to be configured and is mutually exclusive with `caCerts`. During refresh, the provider compares the internally generated CA with the CA configured on the authorized cluster endpoint without making any changes to Rancher. If the internal CA is non-empty and differs from the endpoint CA, Terraform will detect the difference and show an in-place synchronization update in the next plan. A subsequent `pulumi up` fetches the current internal CA and applies it to the endpoint. This behavior supports scenarios where the CA becomes available only after cluster creation, as well as cases where the cluster's root CA is replaced later. If the fetched CA is empty, the provider preserves any existing endpoint CA and does not schedule a synchronization update. An empty CA does not cause an error. Real API and network errors still cause the operation to fail.
+	UseInternalCaCerts *bool `pulumi:"useInternalCaCerts"`
 }
 
 // ClusterV2LocalAuthEndpointInput is an input type that accepts ClusterV2LocalAuthEndpointArgs and ClusterV2LocalAuthEndpointOutput values.
@@ -11876,6 +11916,8 @@ type ClusterV2LocalAuthEndpointArgs struct {
 	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
 	// FQDN for the authorized cluster endpoint. If one is entered, it should point to the downstream cluster.
 	Fqdn pulumi.StringPtrInput `pulumi:"fqdn"`
+	// Use the cluster's internally generated CA certificate for the authorized cluster endpoint instead of manually specifying `caCerts`. This option should only be used when the cluster is reachable through an endpoint, such as a load balancer, and the endpoint FQDN is included in the API server certificate's SANs (configured through `tls-san` in `machineGlobalConfig`). Requires `fqdn` to be configured and is mutually exclusive with `caCerts`. During refresh, the provider compares the internally generated CA with the CA configured on the authorized cluster endpoint without making any changes to Rancher. If the internal CA is non-empty and differs from the endpoint CA, Terraform will detect the difference and show an in-place synchronization update in the next plan. A subsequent `pulumi up` fetches the current internal CA and applies it to the endpoint. This behavior supports scenarios where the CA becomes available only after cluster creation, as well as cases where the cluster's root CA is replaced later. If the fetched CA is empty, the provider preserves any existing endpoint CA and does not schedule a synchronization update. An empty CA does not cause an error. Real API and network errors still cause the operation to fail.
+	UseInternalCaCerts pulumi.BoolPtrInput `pulumi:"useInternalCaCerts"`
 }
 
 func (ClusterV2LocalAuthEndpointArgs) ElementType() reflect.Type {
@@ -11970,6 +12012,11 @@ func (o ClusterV2LocalAuthEndpointOutput) Fqdn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterV2LocalAuthEndpoint) *string { return v.Fqdn }).(pulumi.StringPtrOutput)
 }
 
+// Use the cluster's internally generated CA certificate for the authorized cluster endpoint instead of manually specifying `caCerts`. This option should only be used when the cluster is reachable through an endpoint, such as a load balancer, and the endpoint FQDN is included in the API server certificate's SANs (configured through `tls-san` in `machineGlobalConfig`). Requires `fqdn` to be configured and is mutually exclusive with `caCerts`. During refresh, the provider compares the internally generated CA with the CA configured on the authorized cluster endpoint without making any changes to Rancher. If the internal CA is non-empty and differs from the endpoint CA, Terraform will detect the difference and show an in-place synchronization update in the next plan. A subsequent `pulumi up` fetches the current internal CA and applies it to the endpoint. This behavior supports scenarios where the CA becomes available only after cluster creation, as well as cases where the cluster's root CA is replaced later. If the fetched CA is empty, the provider preserves any existing endpoint CA and does not schedule a synchronization update. An empty CA does not cause an error. Real API and network errors still cause the operation to fail.
+func (o ClusterV2LocalAuthEndpointOutput) UseInternalCaCerts() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ClusterV2LocalAuthEndpoint) *bool { return v.UseInternalCaCerts }).(pulumi.BoolPtrOutput)
+}
+
 type ClusterV2LocalAuthEndpointPtrOutput struct{ *pulumi.OutputState }
 
 func (ClusterV2LocalAuthEndpointPtrOutput) ElementType() reflect.Type {
@@ -12022,6 +12069,16 @@ func (o ClusterV2LocalAuthEndpointPtrOutput) Fqdn() pulumi.StringPtrOutput {
 		}
 		return v.Fqdn
 	}).(pulumi.StringPtrOutput)
+}
+
+// Use the cluster's internally generated CA certificate for the authorized cluster endpoint instead of manually specifying `caCerts`. This option should only be used when the cluster is reachable through an endpoint, such as a load balancer, and the endpoint FQDN is included in the API server certificate's SANs (configured through `tls-san` in `machineGlobalConfig`). Requires `fqdn` to be configured and is mutually exclusive with `caCerts`. During refresh, the provider compares the internally generated CA with the CA configured on the authorized cluster endpoint without making any changes to Rancher. If the internal CA is non-empty and differs from the endpoint CA, Terraform will detect the difference and show an in-place synchronization update in the next plan. A subsequent `pulumi up` fetches the current internal CA and applies it to the endpoint. This behavior supports scenarios where the CA becomes available only after cluster creation, as well as cases where the cluster's root CA is replaced later. If the fetched CA is empty, the provider preserves any existing endpoint CA and does not schedule a synchronization update. An empty CA does not cause an error. Real API and network errors still cause the operation to fail.
+func (o ClusterV2LocalAuthEndpointPtrOutput) UseInternalCaCerts() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ClusterV2LocalAuthEndpoint) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.UseInternalCaCerts
+	}).(pulumi.BoolPtrOutput)
 }
 
 type ClusterV2RkeConfig struct {
@@ -27201,6 +27258,8 @@ type GetClusterGkeConfigV2 struct {
 	ProjectId string `pulumi:"projectId"`
 	// The GKE cluster region. Required if `zone` is empty
 	Region string `pulumi:"region"`
+	// The GKE release channel to enroll the cluster in. One of Rapid, Regular, Stable or Extended.
+	ReleaseChannel string `pulumi:"releaseChannel"`
 	// The GKE cluster subnetwork
 	Subnetwork string `pulumi:"subnetwork"`
 	// The GKE cluster zone. Required if `region` is empty
@@ -27261,6 +27320,8 @@ type GetClusterGkeConfigV2Args struct {
 	ProjectId pulumi.StringInput `pulumi:"projectId"`
 	// The GKE cluster region. Required if `zone` is empty
 	Region pulumi.StringInput `pulumi:"region"`
+	// The GKE release channel to enroll the cluster in. One of Rapid, Regular, Stable or Extended.
+	ReleaseChannel pulumi.StringInput `pulumi:"releaseChannel"`
 	// The GKE cluster subnetwork
 	Subnetwork pulumi.StringInput `pulumi:"subnetwork"`
 	// The GKE cluster zone. Required if `region` is empty
@@ -27398,6 +27459,11 @@ func (o GetClusterGkeConfigV2Output) ProjectId() pulumi.StringOutput {
 // The GKE cluster region. Required if `zone` is empty
 func (o GetClusterGkeConfigV2Output) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClusterGkeConfigV2) string { return v.Region }).(pulumi.StringOutput)
+}
+
+// The GKE release channel to enroll the cluster in. One of Rapid, Regular, Stable or Extended.
+func (o GetClusterGkeConfigV2Output) ReleaseChannel() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClusterGkeConfigV2) string { return v.ReleaseChannel }).(pulumi.StringOutput)
 }
 
 // The GKE cluster subnetwork
@@ -28367,6 +28433,8 @@ func (o GetClusterGkeConfigV2PrivateClusterConfigOutput) MasterIpv4CidrBlock() p
 }
 
 type GetClusterImportedConfig struct {
+	// Private registry image pull secrets
+	PrivateRegistryPullSecrets []string `pulumi:"privateRegistryPullSecrets"`
 	// Private registry URL
 	PrivateRegistryUrl string `pulumi:"privateRegistryUrl"`
 }
@@ -28383,6 +28451,8 @@ type GetClusterImportedConfigInput interface {
 }
 
 type GetClusterImportedConfigArgs struct {
+	// Private registry image pull secrets
+	PrivateRegistryPullSecrets pulumi.StringArrayInput `pulumi:"privateRegistryPullSecrets"`
 	// Private registry URL
 	PrivateRegistryUrl pulumi.StringInput `pulumi:"privateRegistryUrl"`
 }
@@ -28436,6 +28506,11 @@ func (o GetClusterImportedConfigOutput) ToGetClusterImportedConfigOutput() GetCl
 
 func (o GetClusterImportedConfigOutput) ToGetClusterImportedConfigOutputWithContext(ctx context.Context) GetClusterImportedConfigOutput {
 	return o
+}
+
+// Private registry image pull secrets
+func (o GetClusterImportedConfigOutput) PrivateRegistryPullSecrets() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetClusterImportedConfig) []string { return v.PrivateRegistryPullSecrets }).(pulumi.StringArrayOutput)
 }
 
 // Private registry URL

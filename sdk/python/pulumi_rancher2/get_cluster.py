@@ -240,7 +240,7 @@ class GetClusterResult:
     @pulumi.getter(name="kubeConfig")
     def kube_config(self) -> _builtins.str:
         """
-        (Computed) Kube Config generated for the cluster (string)
+        (Computed/Sensitive) Kube Config generated for the cluster (string)
         """
         return pulumi.get(self, "kube_config")
 

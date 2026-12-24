@@ -814,6 +814,10 @@ export class ClusterV2 extends pulumi.CustomResource {
      */
     declare public readonly localAuthEndpoint: pulumi.Output<outputs.ClusterV2LocalAuthEndpoint | undefined>;
     /**
+     * (Computed, bool) Whether the authorized cluster endpoint requires internal CA synchronization. Users cannot configure this field.
+     */
+    declare public /*out*/ readonly localAuthEndpointCaSyncRequired: pulumi.Output<boolean>;
+    /**
      * The name of the cluster.
      */
     declare public readonly name: pulumi.Output<string>;
@@ -854,6 +858,7 @@ export class ClusterV2 extends pulumi.CustomResource {
             resourceInputs["kubernetesVersion"] = state?.kubernetesVersion;
             resourceInputs["labels"] = state?.labels;
             resourceInputs["localAuthEndpoint"] = state?.localAuthEndpoint;
+            resourceInputs["localAuthEndpointCaSyncRequired"] = state?.localAuthEndpointCaSyncRequired;
             resourceInputs["name"] = state?.name;
             resourceInputs["resourceVersion"] = state?.resourceVersion;
             resourceInputs["rkeConfig"] = state?.rkeConfig;
@@ -879,6 +884,7 @@ export class ClusterV2 extends pulumi.CustomResource {
             resourceInputs["clusterRegistrationToken"] = undefined /*out*/;
             resourceInputs["clusterV1Id"] = undefined /*out*/;
             resourceInputs["kubeConfig"] = undefined /*out*/;
+            resourceInputs["localAuthEndpointCaSyncRequired"] = undefined /*out*/;
             resourceInputs["resourceVersion"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -952,6 +958,10 @@ export interface ClusterV2State {
      * Local auth endpoint configures the Authorized Cluster Endpoint (ACE) which can be used to directly access the Kubernetes API server, without requiring communication through Rancher. For more information, please refer to [Rancher Documentation](https://ranchermanager.docs.rancher.com/how-to-guides/new-user-guides/kubernetes-clusters-in-rancher-setup/register-existing-clusters#authorized-cluster-endpoint-support-for-rke2-and-k3s-clusters).
      */
     localAuthEndpoint?: pulumi.Input<inputs.ClusterV2LocalAuthEndpoint | undefined>;
+    /**
+     * (Computed, bool) Whether the authorized cluster endpoint requires internal CA synchronization. Users cannot configure this field.
+     */
+    localAuthEndpointCaSyncRequired?: pulumi.Input<boolean | undefined>;
     /**
      * The name of the cluster.
      */

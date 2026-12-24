@@ -185,7 +185,8 @@ public class AuthConfigGithubapp extends com.pulumi.resources.CustomResource {
             .version(Utilities.getVersion())
             .additionalSecretOutputs(List.of(
                 "clientId",
-                "clientSecret"
+                "clientSecret",
+                "privateKey"
             ))
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);

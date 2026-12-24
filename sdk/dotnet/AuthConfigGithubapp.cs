@@ -96,6 +96,7 @@ namespace Pulumi.Rancher2
                 {
                     "clientId",
                     "clientSecret",
+                    "privateKey",
                 },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
@@ -197,11 +198,21 @@ namespace Pulumi.Rancher2
             set => _labels = value;
         }
 
+        [Input("privateKey", required: true)]
+        private Input<string>? _privateKey;
+
         /// <summary>
         /// PEM format private key for signing requests.
         /// </summary>
-        [Input("privateKey", required: true)]
-        public Input<string> PrivateKey { get; set; } = null!;
+        public Input<string>? PrivateKey
+        {
+            get => _privateKey;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _privateKey = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         [Input("tls")]
         public Input<bool>? Tls { get; set; }
@@ -294,11 +305,21 @@ namespace Pulumi.Rancher2
         [Input("name")]
         public Input<string>? Name { get; set; }
 
+        [Input("privateKey")]
+        private Input<string>? _privateKey;
+
         /// <summary>
         /// PEM format private key for signing requests.
         /// </summary>
-        [Input("privateKey")]
-        public Input<string>? PrivateKey { get; set; }
+        public Input<string>? PrivateKey
+        {
+            get => _privateKey;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _privateKey = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         [Input("tls")]
         public Input<bool>? Tls { get; set; }

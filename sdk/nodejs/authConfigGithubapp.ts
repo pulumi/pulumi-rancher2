@@ -124,13 +124,13 @@ export class AuthConfigGithubapp extends pulumi.CustomResource {
             resourceInputs["hostname"] = args?.hostname;
             resourceInputs["installationId"] = args?.installationId;
             resourceInputs["labels"] = args?.labels;
-            resourceInputs["privateKey"] = args?.privateKey;
+            resourceInputs["privateKey"] = args?.privateKey ? pulumi.secret(args.privateKey) : undefined;
             resourceInputs["tls"] = args?.tls;
             resourceInputs["name"] = undefined /*out*/;
             resourceInputs["type"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const secretOpts = { additionalSecretOutputs: ["clientId", "clientSecret"] };
+        const secretOpts = { additionalSecretOutputs: ["clientId", "clientSecret", "privateKey"] };
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(AuthConfigGithubapp.__pulumiType, name, resourceInputs, opts);
     }

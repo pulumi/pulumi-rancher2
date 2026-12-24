@@ -98,6 +98,10 @@ namespace Pulumi.Rancher2.Outputs
         /// </summary>
         public readonly string Region;
         /// <summary>
+        /// The GKE release channel to enroll the cluster in. One of Rapid, Regular, Stable or Extended.
+        /// </summary>
+        public readonly string ReleaseChannel;
+        /// <summary>
         /// The GKE cluster subnetwork
         /// </summary>
         public readonly string Subnetwork;
@@ -150,6 +154,8 @@ namespace Pulumi.Rancher2.Outputs
 
             string region,
 
+            string releaseChannel,
+
             string subnetwork,
 
             string zone)
@@ -175,6 +181,7 @@ namespace Pulumi.Rancher2.Outputs
             PrivateClusterConfig = privateClusterConfig;
             ProjectId = projectId;
             Region = region;
+            ReleaseChannel = releaseChannel;
             Subnetwork = subnetwork;
             Zone = zone;
         }
