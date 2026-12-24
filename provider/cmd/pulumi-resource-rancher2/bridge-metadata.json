@@ -361,7 +361,14 @@
                         }
                     },
                     "imported_config": {
-                        "maxItemsOne": true
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "private_registry_pull_secrets": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
                     },
                     "k3s_config": {
                         "maxItemsOne": true,
@@ -1150,7 +1157,14 @@
                         }
                     },
                     "imported_config": {
-                        "maxItemsOne": false
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "private_registry_pull_secrets": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
                     },
                     "k3s_config": {
                         "maxItemsOne": true,
