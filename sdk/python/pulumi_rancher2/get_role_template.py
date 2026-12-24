@@ -257,8 +257,8 @@ def get_role_template(context: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         role_template_ids=pulumi.get(__ret__, 'role_template_ids'),
         rules=pulumi.get(__ret__, 'rules'))
-def get_role_template_output(context: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             external_rules: pulumi.Input[Optional[Optional[Sequence[Union['GetRoleTemplateExternalRuleArgs', 'GetRoleTemplateExternalRuleArgsDict', 'outputs.GetRoleTemplateExternalRuleResult']]]]] = None,
+def get_role_template_output(context: pulumi.Input[Optional[_builtins.str]] = None,
+                             external_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetRoleTemplateExternalRuleArgs', 'GetRoleTemplateExternalRuleArgsDict', 'outputs.GetRoleTemplateExternalRuleResult']]]]] = None,
                              name: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRoleTemplateResult]:
     """

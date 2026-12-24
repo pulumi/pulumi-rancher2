@@ -365,8 +365,8 @@ def get_cluster(default_pod_security_admission_configuration_template_name: Opti
         oke_config=pulumi.get(__ret__, 'oke_config'),
         rke2_config=pulumi.get(__ret__, 'rke2_config'),
         system_project_id=pulumi.get(__ret__, 'system_project_id'))
-def get_cluster_output(default_pod_security_admission_configuration_template_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       generate_kube_config: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_cluster_output(default_pod_security_admission_configuration_template_name: pulumi.Input[Optional[_builtins.str]] = None,
+                       generate_kube_config: pulumi.Input[Optional[_builtins.bool]] = None,
                        name: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetClusterResult]:
     """

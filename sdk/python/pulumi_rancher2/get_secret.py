@@ -178,7 +178,7 @@ def get_secret(name: Optional[_builtins.str] = None,
         namespace_id=pulumi.get(__ret__, 'namespace_id'),
         project_id=pulumi.get(__ret__, 'project_id'))
 def get_secret_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                      namespace_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                      namespace_id: pulumi.Input[Optional[_builtins.str]] = None,
                       project_id: pulumi.Input[Optional[_builtins.str]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSecretResult]:
     """
