@@ -337,14 +337,14 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The imported configuration for generic imported Clusters. Conflicts with `aksConfigV2`, `eksConfigV2`, `gkeConfigV2`, `rkeConfig`, `rke2Config` and `k3sConfig` (list maxitems:1)
+     * The imported configuration for generic imported Clusters. Conflicts with `okeConfig`, `rke2Config` and `k3sConfig` (list maxitems:1)
      * 
      */
     @Import(name="importedConfig")
     private @Nullable Output<ClusterImportedConfigArgs> importedConfig;
 
     /**
-     * @return The imported configuration for generic imported Clusters. Conflicts with `aksConfigV2`, `eksConfigV2`, `gkeConfigV2`, `rkeConfig`, `rke2Config` and `k3sConfig` (list maxitems:1)
+     * @return The imported configuration for generic imported Clusters. Conflicts with `okeConfig`, `rke2Config` and `k3sConfig` (list maxitems:1)
      * 
      */
     public Optional<Output<ClusterImportedConfigArgs>> importedConfig() {
@@ -996,7 +996,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param importedConfig The imported configuration for generic imported Clusters. Conflicts with `aksConfigV2`, `eksConfigV2`, `gkeConfigV2`, `rkeConfig`, `rke2Config` and `k3sConfig` (list maxitems:1)
+         * @param importedConfig The imported configuration for generic imported Clusters. Conflicts with `okeConfig`, `rke2Config` and `k3sConfig` (list maxitems:1)
          * 
          * @return builder
          * 
@@ -1007,7 +1007,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param importedConfig The imported configuration for generic imported Clusters. Conflicts with `aksConfigV2`, `eksConfigV2`, `gkeConfigV2`, `rkeConfig`, `rke2Config` and `k3sConfig` (list maxitems:1)
+         * @param importedConfig The imported configuration for generic imported Clusters. Conflicts with `okeConfig`, `rke2Config` and `k3sConfig` (list maxitems:1)
          * 
          * @return builder
          * 

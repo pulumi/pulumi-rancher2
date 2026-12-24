@@ -268,6 +268,7 @@ class _ClusterV2State:
                  kubernetes_version: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  local_auth_endpoint: pulumi.Input[Optional['ClusterV2LocalAuthEndpointArgs']] = None,
+                 local_auth_endpoint_ca_sync_required: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_version: pulumi.Input[Optional[_builtins.str]] = None,
                  rke_config: pulumi.Input[Optional['ClusterV2RkeConfigArgs']] = None):
@@ -289,6 +290,7 @@ class _ClusterV2State:
         :param pulumi.Input[_builtins.str] kubernetes_version: The RKE2 or K3s version for the cluster.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels for the Cluster.
         :param pulumi.Input['ClusterV2LocalAuthEndpointArgs'] local_auth_endpoint: Local auth endpoint configures the Authorized Cluster Endpoint (ACE) which can be used to directly access the Kubernetes API server, without requiring communication through Rancher. For more information, please refer to [Rancher Documentation](https://ranchermanager.docs.rancher.com/how-to-guides/new-user-guides/kubernetes-clusters-in-rancher-setup/register-existing-clusters#authorized-cluster-endpoint-support-for-rke2-and-k3s-clusters).
+        :param pulumi.Input[_builtins.bool] local_auth_endpoint_ca_sync_required: (Computed, bool) Whether the authorized cluster endpoint requires internal CA synchronization. Users cannot configure this field.
         :param pulumi.Input[_builtins.str] name: The name of the cluster.
         :param pulumi.Input[_builtins.str] resource_version: (Computed, string) Cluster's k8s resource version.
         :param pulumi.Input['ClusterV2RkeConfigArgs'] rke_config: The RKE configuration for the cluster.
@@ -323,6 +325,8 @@ class _ClusterV2State:
             pulumi.set(__self__, "labels", labels)
         if local_auth_endpoint is not None:
             pulumi.set(__self__, "local_auth_endpoint", local_auth_endpoint)
+        if local_auth_endpoint_ca_sync_required is not None:
+            pulumi.set(__self__, "local_auth_endpoint_ca_sync_required", local_auth_endpoint_ca_sync_required)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if resource_version is not None:
@@ -509,6 +513,18 @@ class _ClusterV2State:
     @local_auth_endpoint.setter
     def local_auth_endpoint(self, value: pulumi.Input[Optional['ClusterV2LocalAuthEndpointArgs']]):
         pulumi.set(self, "local_auth_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="localAuthEndpointCaSyncRequired")
+    def local_auth_endpoint_ca_sync_required(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        (Computed, bool) Whether the authorized cluster endpoint requires internal CA synchronization. Users cannot configure this field.
+        """
+        return pulumi.get(self, "local_auth_endpoint_ca_sync_required")
+
+    @local_auth_endpoint_ca_sync_required.setter
+    def local_auth_endpoint_ca_sync_required(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "local_auth_endpoint_ca_sync_required", value)
 
     @_builtins.property
     @pulumi.getter
@@ -2016,6 +2032,7 @@ class ClusterV2(pulumi.CustomResource):
             __props__.__dict__["cluster_registration_token"] = None
             __props__.__dict__["cluster_v1_id"] = None
             __props__.__dict__["kube_config"] = None
+            __props__.__dict__["local_auth_endpoint_ca_sync_required"] = None
             __props__.__dict__["resource_version"] = None
         secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["clusterRegistrationToken", "kubeConfig"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
@@ -2044,6 +2061,7 @@ class ClusterV2(pulumi.CustomResource):
             kubernetes_version: pulumi.Input[Optional[_builtins.str]] = None,
             labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             local_auth_endpoint: pulumi.Input[Optional[Union['ClusterV2LocalAuthEndpointArgs', 'ClusterV2LocalAuthEndpointArgsDict', 'outputs.ClusterV2LocalAuthEndpoint']]] = None,
+            local_auth_endpoint_ca_sync_required: pulumi.Input[Optional[_builtins.bool]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             resource_version: pulumi.Input[Optional[_builtins.str]] = None,
             rke_config: pulumi.Input[Optional[Union['ClusterV2RkeConfigArgs', 'ClusterV2RkeConfigArgsDict', 'outputs.ClusterV2RkeConfig']]] = None) -> 'ClusterV2':
@@ -2069,6 +2087,7 @@ class ClusterV2(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] kubernetes_version: The RKE2 or K3s version for the cluster.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels for the Cluster.
         :param pulumi.Input[Union['ClusterV2LocalAuthEndpointArgs', 'ClusterV2LocalAuthEndpointArgsDict', 'outputs.ClusterV2LocalAuthEndpoint']] local_auth_endpoint: Local auth endpoint configures the Authorized Cluster Endpoint (ACE) which can be used to directly access the Kubernetes API server, without requiring communication through Rancher. For more information, please refer to [Rancher Documentation](https://ranchermanager.docs.rancher.com/how-to-guides/new-user-guides/kubernetes-clusters-in-rancher-setup/register-existing-clusters#authorized-cluster-endpoint-support-for-rke2-and-k3s-clusters).
+        :param pulumi.Input[_builtins.bool] local_auth_endpoint_ca_sync_required: (Computed, bool) Whether the authorized cluster endpoint requires internal CA synchronization. Users cannot configure this field.
         :param pulumi.Input[_builtins.str] name: The name of the cluster.
         :param pulumi.Input[_builtins.str] resource_version: (Computed, string) Cluster's k8s resource version.
         :param pulumi.Input[Union['ClusterV2RkeConfigArgs', 'ClusterV2RkeConfigArgsDict', 'outputs.ClusterV2RkeConfig']] rke_config: The RKE configuration for the cluster.
@@ -2092,6 +2111,7 @@ class ClusterV2(pulumi.CustomResource):
         __props__.__dict__["kubernetes_version"] = kubernetes_version
         __props__.__dict__["labels"] = labels
         __props__.__dict__["local_auth_endpoint"] = local_auth_endpoint
+        __props__.__dict__["local_auth_endpoint_ca_sync_required"] = local_auth_endpoint_ca_sync_required
         __props__.__dict__["name"] = name
         __props__.__dict__["resource_version"] = resource_version
         __props__.__dict__["rke_config"] = rke_config
@@ -2115,6 +2135,7 @@ class ClusterV2(pulumi.CustomResource):
             kubernetes_version: pulumi.Input[Optional[_builtins.str]] = None,
             labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             local_auth_endpoint: pulumi.Input[Optional[Union['ClusterV2LocalAuthEndpointArgs', 'ClusterV2LocalAuthEndpointArgsDict', 'outputs.ClusterV2LocalAuthEndpoint']]] = None,
+            local_auth_endpoint_ca_sync_required: pulumi.Input[Optional[_builtins.bool]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             resource_version: pulumi.Input[Optional[_builtins.str]] = None,
             rke_config: pulumi.Input[Optional[Union['ClusterV2RkeConfigArgs', 'ClusterV2RkeConfigArgsDict', 'outputs.ClusterV2RkeConfig']]] = None) -> pulumi.Output[bool]:
@@ -2134,6 +2155,7 @@ class ClusterV2(pulumi.CustomResource):
         __props__["kubernetesVersion"] = kubernetes_version
         __props__["labels"] = labels
         __props__["localAuthEndpoint"] = local_auth_endpoint
+        __props__["localAuthEndpointCaSyncRequired"] = local_auth_endpoint_ca_sync_required
         __props__["name"] = name
         __props__["resourceVersion"] = resource_version
         __props__["rkeConfig"] = rke_config
@@ -2258,6 +2280,14 @@ class ClusterV2(pulumi.CustomResource):
         Local auth endpoint configures the Authorized Cluster Endpoint (ACE) which can be used to directly access the Kubernetes API server, without requiring communication through Rancher. For more information, please refer to [Rancher Documentation](https://ranchermanager.docs.rancher.com/how-to-guides/new-user-guides/kubernetes-clusters-in-rancher-setup/register-existing-clusters#authorized-cluster-endpoint-support-for-rke2-and-k3s-clusters).
         """
         return pulumi.get(self, "local_auth_endpoint")
+
+    @_builtins.property
+    @pulumi.getter(name="localAuthEndpointCaSyncRequired")
+    def local_auth_endpoint_ca_sync_required(self) -> pulumi.Output[_builtins.bool]:
+        """
+        (Computed, bool) Whether the authorized cluster endpoint requires internal CA synchronization. Users cannot configure this field.
+        """
+        return pulumi.get(self, "local_auth_endpoint_ca_sync_required")
 
     @_builtins.property
     @pulumi.getter

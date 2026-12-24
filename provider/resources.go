@@ -17,6 +17,7 @@ package rancher2
 import (
 	"fmt"
 	"path"
+	"regexp"
 
 	// embed is used to store bridge-metadata.json in the compiled binary
 	_ "embed"
@@ -51,6 +52,20 @@ func Provider() tfbridge.ProviderInfo {
 
 	// Create a Pulumi provider mapping
 	prov := tfbridge.ProviderInfo{
+		DocRules: &tfbridge.DocRuleInfo{EditRules: func(defaults []tfbridge.DocsEdit) []tfbridge.DocsEdit {
+			// Upstream's cleartext state warning is specific to Terraform.
+			warning := regexp.MustCompile(`(?m)(^## Security and Sensitive State\n)\n` +
+				`> \*\*CRITICAL SECURITY NOTE:.*\n(?:>.*\n?)*`)
+			const guidance = "${1}\nPulumi encrypts values marked as secrets in state. " +
+				"Mark sensitive configuration values as secrets with `pulumi config set --secret`. " +
+				"Restrict access to state and debug logs, which may contain sensitive information.\n\n"
+			return append(defaults, tfbridge.DocsEdit{
+				Path: "index.md",
+				Edit: func(_ string, content []byte) ([]byte, error) {
+					return warning.ReplaceAll(content, []byte(guidance)), nil
+				},
+			})
+		}},
 		P:            p,
 		Name:         "rancher2",
 		Description:  "A Pulumi package for creating and managing rancher2 resources.",

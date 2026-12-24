@@ -250,6 +250,21 @@ public final class ClusterV2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * (Computed, bool) Whether the authorized cluster endpoint requires internal CA synchronization. Users cannot configure this field.
+     * 
+     */
+    @Import(name="localAuthEndpointCaSyncRequired")
+    private @Nullable Output<Boolean> localAuthEndpointCaSyncRequired;
+
+    /**
+     * @return (Computed, bool) Whether the authorized cluster endpoint requires internal CA synchronization. Users cannot configure this field.
+     * 
+     */
+    public Optional<Output<Boolean>> localAuthEndpointCaSyncRequired() {
+        return Optional.ofNullable(this.localAuthEndpointCaSyncRequired);
+    }
+
+    /**
      * The name of the cluster.
      * 
      */
@@ -312,6 +327,7 @@ public final class ClusterV2State extends com.pulumi.resources.ResourceArgs {
         this.kubernetesVersion = $.kubernetesVersion;
         this.labels = $.labels;
         this.localAuthEndpoint = $.localAuthEndpoint;
+        this.localAuthEndpointCaSyncRequired = $.localAuthEndpointCaSyncRequired;
         this.name = $.name;
         this.resourceVersion = $.resourceVersion;
         this.rkeConfig = $.rkeConfig;
@@ -678,6 +694,27 @@ public final class ClusterV2State extends com.pulumi.resources.ResourceArgs {
          */
         public Builder localAuthEndpoint(ClusterV2LocalAuthEndpointArgs localAuthEndpoint) {
             return localAuthEndpoint(Output.of(localAuthEndpoint));
+        }
+
+        /**
+         * @param localAuthEndpointCaSyncRequired (Computed, bool) Whether the authorized cluster endpoint requires internal CA synchronization. Users cannot configure this field.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder localAuthEndpointCaSyncRequired(@Nullable Output<Boolean> localAuthEndpointCaSyncRequired) {
+            $.localAuthEndpointCaSyncRequired = localAuthEndpointCaSyncRequired;
+            return this;
+        }
+
+        /**
+         * @param localAuthEndpointCaSyncRequired (Computed, bool) Whether the authorized cluster endpoint requires internal CA synchronization. Users cannot configure this field.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder localAuthEndpointCaSyncRequired(Boolean localAuthEndpointCaSyncRequired) {
+            return localAuthEndpointCaSyncRequired(Output.of(localAuthEndpointCaSyncRequired));
         }
 
         /**

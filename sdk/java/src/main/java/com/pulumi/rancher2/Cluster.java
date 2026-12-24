@@ -121,9 +121,9 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * ### Creating Rancher v2 imported cluster with custom configuration. For Rancher v2.11.0 and above.
+ * ### Creating Rancher v2 imported cluster with custom unauthenticated private registry configuration. For Rancher v2.11.0 and above.
  * 
- * This configuration can be used to indicate that system images (such as the rancher-agent) should be pulled from an unauthenticated private registry. This can be used for all imported cluster types, including imported hosted clusters (AKS, EKS, GKE).
+ * This configuration can be used to indicate that system images (such as the cattle-cluster-agent) should be pulled from an unauthenticated private registry. This can be used for all imported cluster types, including imported hosted clusters (AKS, EKS, GKE).
  * 
  * <pre>
  * {@code
@@ -152,6 +152,47 @@ import javax.annotation.Nullable;
  *         var foo_imported = new Cluster("foo-imported", ClusterArgs.builder()
  *             .importedConfig(ClusterImportedConfigArgs.builder()
  *                 .privateRegistryUrl("test.io")
+ *                 .build())
+ *             .name("foo-imported")
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * ### Creating Rancher v2 imported cluster with custom authenticated private registry configuration. For Rancher v2.15.0 and above.
+ * 
+ * This configuration can be used to indicate that system images (such as the cattle-cluster-agent) should be pulled from an authenticated private registry. This can be used for all imported cluster types, including imported hosted clusters (AKS, EKS, GKE). Each entry within the `privateRegistryPullSecrets` should be the name of a secret within the `fleet-default` namespace containing the registry credentials. Secrets of type `basic-auth`, `rke-auth`, and `.dockerconfigjson` are supported.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.rancher2.Cluster;
+ * import com.pulumi.rancher2.ClusterArgs;
+ * import com.pulumi.rancher2.inputs.ClusterImportedConfigArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         // Create a new rancher2 imported Cluster with custom configuration 
+ *         var foo_imported = new Cluster("foo-imported", ClusterArgs.builder()
+ *             .importedConfig(ClusterImportedConfigArgs.builder()
+ *                 .privateRegistryUrl("test.io")
+ *                 .privateRegistryPullSecrets("regcred")
  *                 .build())
  *             .name("foo-imported")
  *             .build());
@@ -743,14 +784,14 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.gkeConfigV2);
     }
     /**
-     * The imported configuration for generic imported Clusters. Conflicts with `aksConfigV2`, `eksConfigV2`, `gkeConfigV2`, `rkeConfig`, `rke2Config` and `k3sConfig` (list maxitems:1)
+     * The imported configuration for generic imported Clusters. Conflicts with `okeConfig`, `rke2Config` and `k3sConfig` (list maxitems:1)
      * 
      */
     @Export(name="importedConfig", refs={ClusterImportedConfig.class}, tree="[0]")
     private Output</* @Nullable */ ClusterImportedConfig> importedConfig;
 
     /**
-     * @return The imported configuration for generic imported Clusters. Conflicts with `aksConfigV2`, `eksConfigV2`, `gkeConfigV2`, `rkeConfig`, `rke2Config` and `k3sConfig` (list maxitems:1)
+     * @return The imported configuration for generic imported Clusters. Conflicts with `okeConfig`, `rke2Config` and `k3sConfig` (list maxitems:1)
      * 
      */
     public Output<Optional<ClusterImportedConfig>> importedConfig() {

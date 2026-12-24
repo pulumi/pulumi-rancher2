@@ -14,13 +14,21 @@ namespace Pulumi.Rancher2.Outputs
     public sealed class ClusterImportedConfig
     {
         /// <summary>
+        /// Private registry image pull secrets
+        /// </summary>
+        public readonly ImmutableArray<string> PrivateRegistryPullSecrets;
+        /// <summary>
         /// Private registry URL
         /// </summary>
         public readonly string? PrivateRegistryUrl;
 
         [OutputConstructor]
-        private ClusterImportedConfig(string? privateRegistryUrl)
+        private ClusterImportedConfig(
+            ImmutableArray<string> privateRegistryPullSecrets,
+
+            string? privateRegistryUrl)
         {
+            PrivateRegistryPullSecrets = privateRegistryPullSecrets;
             PrivateRegistryUrl = privateRegistryUrl;
         }
     }

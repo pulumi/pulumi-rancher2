@@ -12,6 +12,18 @@ namespace Pulumi.Rancher2.Inputs
 
     public sealed class ClusterImportedConfigArgs : global::Pulumi.ResourceArgs
     {
+        [Input("privateRegistryPullSecrets")]
+        private InputList<string>? _privateRegistryPullSecrets;
+
+        /// <summary>
+        /// Private registry image pull secrets
+        /// </summary>
+        public InputList<string> PrivateRegistryPullSecrets
+        {
+            get => _privateRegistryPullSecrets ?? (_privateRegistryPullSecrets = new InputList<string>());
+            set => _privateRegistryPullSecrets = value;
+        }
+
         /// <summary>
         /// Private registry URL
         /// </summary>

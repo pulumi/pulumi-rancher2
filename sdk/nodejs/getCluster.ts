@@ -109,7 +109,7 @@ export interface GetClusterResult {
      */
     readonly k3sConfig: outputs.GetClusterK3sConfig;
     /**
-     * (Computed) Kube Config generated for the cluster (string)
+     * (Computed/Sensitive) Kube Config generated for the cluster (string)
      */
     readonly kubeConfig: string;
     /**

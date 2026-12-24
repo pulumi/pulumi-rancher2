@@ -91,7 +91,7 @@ type LookupClusterResult struct {
 	ImportedConfigs []GetClusterImportedConfig `pulumi:"importedConfigs"`
 	// (Computed) The K3S configuration for `k3s` imported Clusters. Conflicts with `aksConfigV2`, `eksConfigV2`, `gkeConfigV2`, and `rkeConfig` (list maxitems:1)
 	K3sConfig GetClusterK3sConfig `pulumi:"k3sConfig"`
-	// (Computed) Kube Config generated for the cluster (string)
+	// (Computed/Sensitive) Kube Config generated for the cluster (string)
 	KubeConfig string `pulumi:"kubeConfig"`
 	// (Computed) Labels for Node Pool object (map)
 	Labels map[string]string `pulumi:"labels"`
@@ -223,7 +223,7 @@ func (o LookupClusterResultOutput) K3sConfig() GetClusterK3sConfigOutput {
 	return o.ApplyT(func(v LookupClusterResult) GetClusterK3sConfig { return v.K3sConfig }).(GetClusterK3sConfigOutput)
 }
 
-// (Computed) Kube Config generated for the cluster (string)
+// (Computed/Sensitive) Kube Config generated for the cluster (string)
 func (o LookupClusterResultOutput) KubeConfig() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupClusterResult) string { return v.KubeConfig }).(pulumi.StringOutput)
 }

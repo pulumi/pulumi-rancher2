@@ -27,6 +27,11 @@ public final class ClusterV2LocalAuthEndpoint {
      * 
      */
     private @Nullable String fqdn;
+    /**
+     * @return Use the cluster&#39;s internally generated CA certificate for the authorized cluster endpoint instead of manually specifying `caCerts`. This option should only be used when the cluster is reachable through an endpoint, such as a load balancer, and the endpoint FQDN is included in the API server certificate&#39;s SANs (configured through `tls-san` in `machineGlobalConfig`). Requires `fqdn` to be configured and is mutually exclusive with `caCerts`. During refresh, the provider compares the internally generated CA with the CA configured on the authorized cluster endpoint without making any changes to Rancher. If the internal CA is non-empty and differs from the endpoint CA, Terraform will detect the difference and show an in-place synchronization update in the next plan. A subsequent `pulumi up` fetches the current internal CA and applies it to the endpoint. This behavior supports scenarios where the CA becomes available only after cluster creation, as well as cases where the cluster&#39;s root CA is replaced later. If the fetched CA is empty, the provider preserves any existing endpoint CA and does not schedule a synchronization update. An empty CA does not cause an error. Real API and network errors still cause the operation to fail.
+     * 
+     */
+    private @Nullable Boolean useInternalCaCerts;
 
     private ClusterV2LocalAuthEndpoint() {}
     /**
@@ -50,6 +55,13 @@ public final class ClusterV2LocalAuthEndpoint {
     public Optional<String> fqdn() {
         return Optional.ofNullable(this.fqdn);
     }
+    /**
+     * @return Use the cluster&#39;s internally generated CA certificate for the authorized cluster endpoint instead of manually specifying `caCerts`. This option should only be used when the cluster is reachable through an endpoint, such as a load balancer, and the endpoint FQDN is included in the API server certificate&#39;s SANs (configured through `tls-san` in `machineGlobalConfig`). Requires `fqdn` to be configured and is mutually exclusive with `caCerts`. During refresh, the provider compares the internally generated CA with the CA configured on the authorized cluster endpoint without making any changes to Rancher. If the internal CA is non-empty and differs from the endpoint CA, Terraform will detect the difference and show an in-place synchronization update in the next plan. A subsequent `pulumi up` fetches the current internal CA and applies it to the endpoint. This behavior supports scenarios where the CA becomes available only after cluster creation, as well as cases where the cluster&#39;s root CA is replaced later. If the fetched CA is empty, the provider preserves any existing endpoint CA and does not schedule a synchronization update. An empty CA does not cause an error. Real API and network errors still cause the operation to fail.
+     * 
+     */
+    public Optional<Boolean> useInternalCaCerts() {
+        return Optional.ofNullable(this.useInternalCaCerts);
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -63,12 +75,14 @@ public final class ClusterV2LocalAuthEndpoint {
         private @Nullable String caCerts;
         private @Nullable Boolean enabled;
         private @Nullable String fqdn;
+        private @Nullable Boolean useInternalCaCerts;
         public Builder() {}
         public Builder(ClusterV2LocalAuthEndpoint defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.caCerts = defaults.caCerts;
     	      this.enabled = defaults.enabled;
     	      this.fqdn = defaults.fqdn;
+    	      this.useInternalCaCerts = defaults.useInternalCaCerts;
         }
 
         @CustomType.Setter
@@ -89,11 +103,18 @@ public final class ClusterV2LocalAuthEndpoint {
             this.fqdn = fqdn;
             return this;
         }
+        @CustomType.Setter
+        public Builder useInternalCaCerts(@Nullable Boolean useInternalCaCerts) {
+
+            this.useInternalCaCerts = useInternalCaCerts;
+            return this;
+        }
         public ClusterV2LocalAuthEndpoint build() {
             final var _resultValue = new ClusterV2LocalAuthEndpoint();
             _resultValue.caCerts = caCerts;
             _resultValue.enabled = enabled;
             _resultValue.fqdn = fqdn;
+            _resultValue.useInternalCaCerts = useInternalCaCerts;
             return _resultValue;
         }
     }

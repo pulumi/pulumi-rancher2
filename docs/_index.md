@@ -231,3 +231,6 @@ The following configuration inputs are supported:
 * `bootstrap` - (Optional) Enable bootstrap mode to manage `rancher2.Bootstrap` resource. It can also be sourced from the `RANCHER_BOOTSTRAP` environment variable. Default: `false`
 * `retries` - (Deprecated) Use timeout instead
 * `timeout` - (Optional) Timeout duration to retry for Rancher connectivity and resource operations. Default: `"120s"`
+## Security and Sensitive State
+
+Pulumi encrypts values marked as secrets in state. Mark sensitive configuration values as secrets with `pulumi config set --secret`. Restrict access to state and debug logs, which may contain sensitive information.

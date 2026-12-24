@@ -4022,6 +4022,10 @@ class ClusterGkeConfigV2ArgsDict(TypedDict):
     """
     The GKE cluster region. Required if `zone` is empty
     """
+    release_channel: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The GKE release channel to enroll the cluster in. One of Rapid, Regular, Stable or Extended.
+    """
     subnetwork: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The GKE cluster subnetwork
@@ -4055,6 +4059,7 @@ class ClusterGkeConfigV2Args:
                  node_pools: pulumi.Input[Optional[Sequence[pulumi.Input['ClusterGkeConfigV2NodePoolArgs']]]] = None,
                  private_cluster_config: pulumi.Input[Optional['ClusterGkeConfigV2PrivateClusterConfigArgs']] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
+                 release_channel: pulumi.Input[Optional[_builtins.str]] = None,
                  subnetwork: pulumi.Input[Optional[_builtins.str]] = None,
                  zone: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -4079,6 +4084,7 @@ class ClusterGkeConfigV2Args:
         :param pulumi.Input[Sequence[pulumi.Input['ClusterGkeConfigV2NodePoolArgs']]] node_pools: The GKE cluster node pools
         :param pulumi.Input['ClusterGkeConfigV2PrivateClusterConfigArgs'] private_cluster_config: The GKE private cluster config
         :param pulumi.Input[_builtins.str] region: The GKE cluster region. Required if `zone` is empty
+        :param pulumi.Input[_builtins.str] release_channel: The GKE release channel to enroll the cluster in. One of Rapid, Regular, Stable or Extended.
         :param pulumi.Input[_builtins.str] subnetwork: The GKE cluster subnetwork
         :param pulumi.Input[_builtins.str] zone: The GKE cluster zone. Required if `region` is empty
         """
@@ -4121,6 +4127,8 @@ class ClusterGkeConfigV2Args:
             pulumi.set(__self__, "private_cluster_config", private_cluster_config)
         if region is not None:
             pulumi.set(__self__, "region", region)
+        if release_channel is not None:
+            pulumi.set(__self__, "release_channel", release_channel)
         if subnetwork is not None:
             pulumi.set(__self__, "subnetwork", subnetwork)
         if zone is not None:
@@ -4377,6 +4385,18 @@ class ClusterGkeConfigV2Args:
     @region.setter
     def region(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "region", value)
+
+    @_builtins.property
+    @pulumi.getter(name="releaseChannel")
+    def release_channel(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The GKE release channel to enroll the cluster in. One of Rapid, Regular, Stable or Extended.
+        """
+        return pulumi.get(self, "release_channel")
+
+    @release_channel.setter
+    def release_channel(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "release_channel", value)
 
     @_builtins.property
     @pulumi.getter
@@ -5365,6 +5385,10 @@ class ClusterGkeConfigV2PrivateClusterConfigArgs:
 
 
 class ClusterImportedConfigArgsDict(TypedDict):
+    private_registry_pull_secrets: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Private registry image pull secrets
+    """
     private_registry_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Private registry URL
@@ -5373,12 +5397,28 @@ class ClusterImportedConfigArgsDict(TypedDict):
 @pulumi.input_type
 class ClusterImportedConfigArgs:
     def __init__(__self__, *,
+                 private_registry_pull_secrets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  private_registry_url: pulumi.Input[Optional[_builtins.str]] = None):
         """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] private_registry_pull_secrets: Private registry image pull secrets
         :param pulumi.Input[_builtins.str] private_registry_url: Private registry URL
         """
+        if private_registry_pull_secrets is not None:
+            pulumi.set(__self__, "private_registry_pull_secrets", private_registry_pull_secrets)
         if private_registry_url is not None:
             pulumi.set(__self__, "private_registry_url", private_registry_url)
+
+    @_builtins.property
+    @pulumi.getter(name="privateRegistryPullSecrets")
+    def private_registry_pull_secrets(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Private registry image pull secrets
+        """
+        return pulumi.get(self, "private_registry_pull_secrets")
+
+    @private_registry_pull_secrets.setter
+    def private_registry_pull_secrets(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "private_registry_pull_secrets", value)
 
     @_builtins.property
     @pulumi.getter(name="privateRegistryUrl")
@@ -7954,17 +7994,23 @@ class ClusterV2LocalAuthEndpointArgsDict(TypedDict):
     """
     FQDN for the authorized cluster endpoint. If one is entered, it should point to the downstream cluster.
     """
+    use_internal_ca_certs: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Use the cluster's internally generated CA certificate for the authorized cluster endpoint instead of manually specifying `ca_certs`. This option should only be used when the cluster is reachable through an endpoint, such as a load balancer, and the endpoint FQDN is included in the API server certificate's SANs (configured through `tls-san` in `machine_global_config`). Requires `fqdn` to be configured and is mutually exclusive with `ca_certs`. During refresh, the provider compares the internally generated CA with the CA configured on the authorized cluster endpoint without making any changes to Rancher. If the internal CA is non-empty and differs from the endpoint CA, Terraform will detect the difference and show an in-place synchronization update in the next plan. A subsequent `pulumi up` fetches the current internal CA and applies it to the endpoint. This behavior supports scenarios where the CA becomes available only after cluster creation, as well as cases where the cluster's root CA is replaced later. If the fetched CA is empty, the provider preserves any existing endpoint CA and does not schedule a synchronization update. An empty CA does not cause an error. Real API and network errors still cause the operation to fail.
+    """
 
 @pulumi.input_type
 class ClusterV2LocalAuthEndpointArgs:
     def __init__(__self__, *,
                  ca_certs: pulumi.Input[Optional[_builtins.str]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 fqdn: pulumi.Input[Optional[_builtins.str]] = None):
+                 fqdn: pulumi.Input[Optional[_builtins.str]] = None,
+                 use_internal_ca_certs: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[_builtins.str] ca_certs: CA certs for the authorized cluster endpoint. It is only needed if there is a load balancer in front of the downstream cluster that is using an untrusted certificate. If you have a valid certificate, then nothing needs to be added to the CA Certificates field.
         :param pulumi.Input[_builtins.bool] enabled: If `enabled` is set to true, nodes will be drained before upgrade.
         :param pulumi.Input[_builtins.str] fqdn: FQDN for the authorized cluster endpoint. If one is entered, it should point to the downstream cluster.
+        :param pulumi.Input[_builtins.bool] use_internal_ca_certs: Use the cluster's internally generated CA certificate for the authorized cluster endpoint instead of manually specifying `ca_certs`. This option should only be used when the cluster is reachable through an endpoint, such as a load balancer, and the endpoint FQDN is included in the API server certificate's SANs (configured through `tls-san` in `machine_global_config`). Requires `fqdn` to be configured and is mutually exclusive with `ca_certs`. During refresh, the provider compares the internally generated CA with the CA configured on the authorized cluster endpoint without making any changes to Rancher. If the internal CA is non-empty and differs from the endpoint CA, Terraform will detect the difference and show an in-place synchronization update in the next plan. A subsequent `pulumi up` fetches the current internal CA and applies it to the endpoint. This behavior supports scenarios where the CA becomes available only after cluster creation, as well as cases where the cluster's root CA is replaced later. If the fetched CA is empty, the provider preserves any existing endpoint CA and does not schedule a synchronization update. An empty CA does not cause an error. Real API and network errors still cause the operation to fail.
         """
         if ca_certs is not None:
             pulumi.set(__self__, "ca_certs", ca_certs)
@@ -7972,6 +8018,8 @@ class ClusterV2LocalAuthEndpointArgs:
             pulumi.set(__self__, "enabled", enabled)
         if fqdn is not None:
             pulumi.set(__self__, "fqdn", fqdn)
+        if use_internal_ca_certs is not None:
+            pulumi.set(__self__, "use_internal_ca_certs", use_internal_ca_certs)
 
     @_builtins.property
     @pulumi.getter(name="caCerts")
@@ -8008,6 +8056,18 @@ class ClusterV2LocalAuthEndpointArgs:
     @fqdn.setter
     def fqdn(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "fqdn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="useInternalCaCerts")
+    def use_internal_ca_certs(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Use the cluster's internally generated CA certificate for the authorized cluster endpoint instead of manually specifying `ca_certs`. This option should only be used when the cluster is reachable through an endpoint, such as a load balancer, and the endpoint FQDN is included in the API server certificate's SANs (configured through `tls-san` in `machine_global_config`). Requires `fqdn` to be configured and is mutually exclusive with `ca_certs`. During refresh, the provider compares the internally generated CA with the CA configured on the authorized cluster endpoint without making any changes to Rancher. If the internal CA is non-empty and differs from the endpoint CA, Terraform will detect the difference and show an in-place synchronization update in the next plan. A subsequent `pulumi up` fetches the current internal CA and applies it to the endpoint. This behavior supports scenarios where the CA becomes available only after cluster creation, as well as cases where the cluster's root CA is replaced later. If the fetched CA is empty, the provider preserves any existing endpoint CA and does not schedule a synchronization update. An empty CA does not cause an error. Real API and network errors still cause the operation to fail.
+        """
+        return pulumi.get(self, "use_internal_ca_certs")
+
+    @use_internal_ca_certs.setter
+    def use_internal_ca_certs(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "use_internal_ca_certs", value)
 
 
 class ClusterV2RkeConfigArgsDict(TypedDict):

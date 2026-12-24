@@ -475,11 +475,11 @@ class AuthConfigGithubapp(pulumi.CustomResource):
             __props__.__dict__["labels"] = labels
             if private_key is None and not opts.urn:
                 raise TypeError("Missing required property 'private_key'")
-            __props__.__dict__["private_key"] = private_key
+            __props__.__dict__["private_key"] = None if private_key is None else pulumi.Output.secret(private_key)
             __props__.__dict__["tls"] = tls
             __props__.__dict__["name"] = None
             __props__.__dict__["type"] = None
-        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["clientId", "clientSecret"])
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["clientId", "clientSecret", "privateKey"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(AuthConfigGithubapp, __self__).__init__(
             'rancher2:index/authConfigGithubapp:AuthConfigGithubapp',

@@ -1118,6 +1118,8 @@ type ClusterV2 struct {
 	Labels pulumi.StringMapOutput `pulumi:"labels"`
 	// Local auth endpoint configures the Authorized Cluster Endpoint (ACE) which can be used to directly access the Kubernetes API server, without requiring communication through Rancher. For more information, please refer to [Rancher Documentation](https://ranchermanager.docs.rancher.com/how-to-guides/new-user-guides/kubernetes-clusters-in-rancher-setup/register-existing-clusters#authorized-cluster-endpoint-support-for-rke2-and-k3s-clusters).
 	LocalAuthEndpoint ClusterV2LocalAuthEndpointPtrOutput `pulumi:"localAuthEndpoint"`
+	// (Computed, bool) Whether the authorized cluster endpoint requires internal CA synchronization. Users cannot configure this field.
+	LocalAuthEndpointCaSyncRequired pulumi.BoolOutput `pulumi:"localAuthEndpointCaSyncRequired"`
 	// The name of the cluster.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// (Computed, string) Cluster's k8s resource version.
@@ -1194,6 +1196,8 @@ type clusterV2State struct {
 	Labels map[string]string `pulumi:"labels"`
 	// Local auth endpoint configures the Authorized Cluster Endpoint (ACE) which can be used to directly access the Kubernetes API server, without requiring communication through Rancher. For more information, please refer to [Rancher Documentation](https://ranchermanager.docs.rancher.com/how-to-guides/new-user-guides/kubernetes-clusters-in-rancher-setup/register-existing-clusters#authorized-cluster-endpoint-support-for-rke2-and-k3s-clusters).
 	LocalAuthEndpoint *ClusterV2LocalAuthEndpoint `pulumi:"localAuthEndpoint"`
+	// (Computed, bool) Whether the authorized cluster endpoint requires internal CA synchronization. Users cannot configure this field.
+	LocalAuthEndpointCaSyncRequired *bool `pulumi:"localAuthEndpointCaSyncRequired"`
 	// The name of the cluster.
 	Name *string `pulumi:"name"`
 	// (Computed, string) Cluster's k8s resource version.
@@ -1233,6 +1237,8 @@ type ClusterV2State struct {
 	Labels pulumi.StringMapInput
 	// Local auth endpoint configures the Authorized Cluster Endpoint (ACE) which can be used to directly access the Kubernetes API server, without requiring communication through Rancher. For more information, please refer to [Rancher Documentation](https://ranchermanager.docs.rancher.com/how-to-guides/new-user-guides/kubernetes-clusters-in-rancher-setup/register-existing-clusters#authorized-cluster-endpoint-support-for-rke2-and-k3s-clusters).
 	LocalAuthEndpoint ClusterV2LocalAuthEndpointPtrInput
+	// (Computed, bool) Whether the authorized cluster endpoint requires internal CA synchronization. Users cannot configure this field.
+	LocalAuthEndpointCaSyncRequired pulumi.BoolPtrInput
 	// The name of the cluster.
 	Name pulumi.StringPtrInput
 	// (Computed, string) Cluster's k8s resource version.
@@ -1480,6 +1486,11 @@ func (o ClusterV2Output) Labels() pulumi.StringMapOutput {
 // Local auth endpoint configures the Authorized Cluster Endpoint (ACE) which can be used to directly access the Kubernetes API server, without requiring communication through Rancher. For more information, please refer to [Rancher Documentation](https://ranchermanager.docs.rancher.com/how-to-guides/new-user-guides/kubernetes-clusters-in-rancher-setup/register-existing-clusters#authorized-cluster-endpoint-support-for-rke2-and-k3s-clusters).
 func (o ClusterV2Output) LocalAuthEndpoint() ClusterV2LocalAuthEndpointPtrOutput {
 	return o.ApplyT(func(v *ClusterV2) ClusterV2LocalAuthEndpointPtrOutput { return v.LocalAuthEndpoint }).(ClusterV2LocalAuthEndpointPtrOutput)
+}
+
+// (Computed, bool) Whether the authorized cluster endpoint requires internal CA synchronization. Users cannot configure this field.
+func (o ClusterV2Output) LocalAuthEndpointCaSyncRequired() pulumi.BoolOutput {
+	return o.ApplyT(func(v *ClusterV2) pulumi.BoolOutput { return v.LocalAuthEndpointCaSyncRequired }).(pulumi.BoolOutput)
 }
 
 // The name of the cluster.

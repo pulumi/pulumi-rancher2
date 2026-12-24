@@ -193,7 +193,7 @@ namespace Pulumi.Rancher2
         /// </summary>
         public readonly Outputs.GetClusterK3sConfigResult K3sConfig;
         /// <summary>
-        /// (Computed) Kube Config generated for the cluster (string)
+        /// (Computed/Sensitive) Kube Config generated for the cluster (string)
         /// </summary>
         public readonly string KubeConfig;
         /// <summary>
