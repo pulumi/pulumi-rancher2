@@ -17656,23 +17656,23 @@ class RoleTemplateRuleArgs:
 
 
 class GetRoleTemplateExternalRuleArgsDict(TypedDict):
-    api_groups: NotRequired[Sequence[_builtins.str]]
+    api_groups: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Policy rule api groups
     """
-    non_resource_urls: NotRequired[Sequence[_builtins.str]]
+    non_resource_urls: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Policy rule non resource urls
     """
-    resource_names: NotRequired[Sequence[_builtins.str]]
+    resource_names: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Policy rule resource names
     """
-    resources: NotRequired[Sequence[_builtins.str]]
+    resources: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Policy rule resources
     """
-    verbs: NotRequired[Sequence[_builtins.str]]
+    verbs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Policy rule verbs
     """
@@ -17680,17 +17680,17 @@ class GetRoleTemplateExternalRuleArgsDict(TypedDict):
 @pulumi.input_type
 class GetRoleTemplateExternalRuleArgs:
     def __init__(__self__, *,
-                 api_groups: Optional[Sequence[_builtins.str]] = None,
-                 non_resource_urls: Optional[Sequence[_builtins.str]] = None,
-                 resource_names: Optional[Sequence[_builtins.str]] = None,
-                 resources: Optional[Sequence[_builtins.str]] = None,
-                 verbs: Optional[Sequence[_builtins.str]] = None):
+                 api_groups: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 non_resource_urls: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 resource_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 resources: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 verbs: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param Sequence[_builtins.str] api_groups: Policy rule api groups
-        :param Sequence[_builtins.str] non_resource_urls: Policy rule non resource urls
-        :param Sequence[_builtins.str] resource_names: Policy rule resource names
-        :param Sequence[_builtins.str] resources: Policy rule resources
-        :param Sequence[_builtins.str] verbs: Policy rule verbs
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] api_groups: Policy rule api groups
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] non_resource_urls: Policy rule non resource urls
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_names: Policy rule resource names
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resources: Policy rule resources
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] verbs: Policy rule verbs
         """
         if api_groups is not None:
             pulumi.set(__self__, "api_groups", api_groups)
@@ -17705,62 +17705,62 @@ class GetRoleTemplateExternalRuleArgs:
 
     @_builtins.property
     @pulumi.getter(name="apiGroups")
-    def api_groups(self) -> Optional[Sequence[_builtins.str]]:
+    def api_groups(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Policy rule api groups
         """
         return pulumi.get(self, "api_groups")
 
     @api_groups.setter
-    def api_groups(self, value: Optional[Sequence[_builtins.str]]):
+    def api_groups(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "api_groups", value)
 
     @_builtins.property
     @pulumi.getter(name="nonResourceUrls")
-    def non_resource_urls(self) -> Optional[Sequence[_builtins.str]]:
+    def non_resource_urls(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Policy rule non resource urls
         """
         return pulumi.get(self, "non_resource_urls")
 
     @non_resource_urls.setter
-    def non_resource_urls(self, value: Optional[Sequence[_builtins.str]]):
+    def non_resource_urls(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "non_resource_urls", value)
 
     @_builtins.property
     @pulumi.getter(name="resourceNames")
-    def resource_names(self) -> Optional[Sequence[_builtins.str]]:
+    def resource_names(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Policy rule resource names
         """
         return pulumi.get(self, "resource_names")
 
     @resource_names.setter
-    def resource_names(self, value: Optional[Sequence[_builtins.str]]):
+    def resource_names(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "resource_names", value)
 
     @_builtins.property
     @pulumi.getter
-    def resources(self) -> Optional[Sequence[_builtins.str]]:
+    def resources(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Policy rule resources
         """
         return pulumi.get(self, "resources")
 
     @resources.setter
-    def resources(self, value: Optional[Sequence[_builtins.str]]):
+    def resources(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "resources", value)
 
     @_builtins.property
     @pulumi.getter
-    def verbs(self) -> Optional[Sequence[_builtins.str]]:
+    def verbs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Policy rule verbs
         """
         return pulumi.get(self, "verbs")
 
     @verbs.setter
-    def verbs(self, value: Optional[Sequence[_builtins.str]]):
+    def verbs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "verbs", value)
 
 

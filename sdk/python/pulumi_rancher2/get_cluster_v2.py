@@ -273,8 +273,8 @@ def get_cluster_v2(fleet_namespace: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         resource_version=pulumi.get(__ret__, 'resource_version'),
         rke_config=pulumi.get(__ret__, 'rke_config'))
-def get_cluster_v2_output(fleet_namespace: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          generate_kube_config: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_cluster_v2_output(fleet_namespace: pulumi.Input[Optional[_builtins.str]] = None,
+                          generate_kube_config: pulumi.Input[Optional[_builtins.bool]] = None,
                           name: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetClusterV2Result]:
     """
