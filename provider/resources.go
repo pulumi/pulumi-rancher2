@@ -54,11 +54,15 @@ func Provider() tfbridge.ProviderInfo {
 	prov := tfbridge.ProviderInfo{
 		DocRules: &tfbridge.DocRuleInfo{EditRules: func(defaults []tfbridge.DocsEdit) []tfbridge.DocsEdit {
 			// Upstream's cleartext state warning is specific to Terraform.
-			warning := regexp.MustCompile(`(?m)(^## Security and Sensitive State\n)\n> \*\*CRITICAL SECURITY NOTE:.*\n(?:>.*\n?)*`)
+			warning := regexp.MustCompile(`(?m)(^## Security and Sensitive State\n)\n` +
+				`> \*\*CRITICAL SECURITY NOTE:.*\n(?:>.*\n?)*`)
+			const guidance = "${1}\nPulumi encrypts values marked as secrets in state. " +
+				"Mark sensitive configuration values as secrets with `pulumi config set --secret`. " +
+				"Restrict access to state and debug logs, which may contain sensitive information.\n\n"
 			return append(defaults, tfbridge.DocsEdit{
 				Path: "index.md",
 				Edit: func(_ string, content []byte) ([]byte, error) {
-					return warning.ReplaceAll(content, []byte("${1}\nPulumi encrypts values marked as secrets in state. Mark sensitive configuration values as secrets with `pulumi config set --secret`. Restrict access to state and debug logs, which may contain sensitive information.\n\n")), nil
+					return warning.ReplaceAll(content, []byte(guidance)), nil
 				},
 			})
 		}},
